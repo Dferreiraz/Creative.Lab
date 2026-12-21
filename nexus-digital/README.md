@@ -69,19 +69,29 @@ Você só precisa de um navegador moderno e, opcionalmente, de um editor de cód
 
 ### Executando localmente
 
-1. Clone o repositório:
+Este projeto faz parte do monorepo **Creative.Lab**.
+
+1. Clone o repositório do monorepo:
 
 ```bash
-git clone https://github.com/Dferreiraz/NexusDigital.git
+git clone https://github.com/Dferreiraz/Creative.Lab.git
 ```
 
 2. Acesse a pasta do projeto:
 
 ```bash
-cd NexusDigital
+cd Creative.Lab/nexus-digital
 ```
 
-3. Abra o arquivo `index.html` no navegador.
+3. Gere o CSS na raiz do monorepo (uma única vez ou a cada alteração):
+
+```bash
+cd ..
+npm install
+npm run build:css
+```
+
+4. Abra o arquivo `nexus-digital/index.html` no navegador.
 
 Também é possível utilizar a extensão **Live Server** no VS Code para executar o projeto durante o desenvolvimento.
 
@@ -147,7 +157,7 @@ Desenvolvedor Front-End em formação, estudante de tecnologia e entusiasta de d
 
 ## 📝 Licença
 
-Este projeto foi desenvolvido para fins **educacionais e de portfólio** durante o curso de IA Generativa com Google Antigravity.
+Distribuído sob a licença **MIT** da raiz do monorepo. Consulte o arquivo [LICENSE](../LICENSE).
 
 ---
 

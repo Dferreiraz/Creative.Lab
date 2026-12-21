@@ -2,43 +2,45 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="./favicon.png">
+    <link rel="icon" type="image/png" href="./assets/favicon.png">
     <title>Escape da Escola — Jogo 2D</title>
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="../dist/output.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
-    <div id="game-container">
+<body class="project-school bg-bg text-ink font-body flex justify-center items-center min-h-screen overflow-hidden bg-ambient-school">
+    <a href="../index.html" class="fixed bottom-4 left-4 z-[60] inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[rgba(15,23,42,0.85)] border border-white/15 backdrop-blur-md text-sm font-semibold text-ink transition hover:bg-[rgba(30,41,59,0.95)] hover:text-accent">← Voltar ao Menu</a>
+    <div id="game-container" class="relative w-[960px] h-[600px] rounded-[20px] overflow-hidden bg-bg-2 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.1)]">
         <!-- Canvas principal do jogo -->
-        <canvas id="gameCanvas" width="960" height="600"></canvas>
+        <canvas id="gameCanvas" width="960" height="600" class="block w-full h-full bg-[#121826] [image-rendering:pixelated]"></canvas>
 
         <!-- Dynamic HUD Overlay -->
-        <div id="hud" class="hidden">
-            <div class="hud-card keys-card">
-                <span class="hud-icon">🔑</span>
-                <span class="hud-label">Chaves:</span>
-                <span id="keys-count" class="hud-value">0/3</span>
+        <div id="hud" class="hidden absolute top-4 left-4 right-4 flex items-center gap-3.5 pointer-events-none z-20">
+            <div class="hud-card bg-[rgba(15,23,42,0.85)] border border-white/15 backdrop-blur-[8px] px-4 py-2 rounded-xl flex items-center gap-2.5 shadow-[0_4px_12px_rgba(0,0,0,0.3)] keys-card">
+                <span class="text-xl">🔑</span>
+                <span class="text-[0.85rem] text-muted font-semibold">Chaves:</span>
+                <span id="keys-count" class="font-heading font-extrabold text-[1.1rem] text-[#facc15]">0/3</span>
             </div>
 
-            <div id="fruit-status" class="hud-card fruit-card inactive">
-                <span class="hud-icon fruit-bounce">🍓</span>
-                <div class="timer-container">
-                    <span class="fruit-label">Modo Pequeno</span>
-                    <div class="timer-bar-bg">
-                        <div id="fruit-bar" class="timer-bar-fill"></div>
+            <div id="fruit-status" class="hud-card fruit-card inactive bg-[rgba(15,23,42,0.85)] border border-white/15 backdrop-blur-[8px] px-4 py-2 rounded-xl flex items-center gap-2.5 shadow-[0_4px_12px_rgba(0,0,0,0.3)]">
+                <span class="text-xl fruit-bounce">🍓</span>
+                <div class="flex flex-col gap-1">
+                    <span class="text-xs font-bold text-accent-2 uppercase tracking-wide">Modo Pequeno</span>
+                    <div class="w-[100px] h-2 bg-black/40 rounded-full overflow-hidden border border-[rgba(244,63,94,0.3)]">
+                        <div id="fruit-bar" class="w-full h-full bg-[linear-gradient(90deg,#f43f5e,#fb7185)] rounded-full transition-[width] duration-100 ease-linear"></div>
                     </div>
                 </div>
             </div>
 
-            <div class="hud-card time-card">
-                <span class="hud-icon">⏱️</span>
-                <span id="game-time" class="hud-value">00:00</span>
+            <div class="hud-card bg-[rgba(15,23,42,0.85)] border border-white/15 backdrop-blur-[8px] px-4 py-2 rounded-xl flex items-center gap-2.5 shadow-[0_4px_12px_rgba(0,0,0,0.3)] time-card">
+                <span class="text-xl">⏱️</span>
+                <span id="game-time" class="font-heading font-extrabold text-[1.1rem] text-accent">00:00</span>
             </div>
 
-            <button id="sound-toggle" class="hud-btn" title="Alternar Som">🔊</button>
+            <button id="sound-toggle" class="pointer-events-auto ml-auto bg-[rgba(15,23,42,0.85)] border border-white/15 backdrop-blur-[8px] text-white w-[42px] h-[42px] rounded-xl flex items-center justify-center text-xl cursor-pointer transition hover:bg-[rgba(30,41,59,0.95)] hover:scale-105" title="Alternar Som">🔊</button>
         </div>
 
         <!-- Toast Notification Overlay -->
@@ -49,40 +51,40 @@
 
         <!-- Tela Inicial -->
         <div id="start-screen" class="overlay-screen active">
-            <div class="screen-content">
-                <div class="badge">JOGO 2D DE ESCAPE</div>
-                <h1 class="game-title">ESCAPE DA ESCOLA</h1>
-                <p class="game-quote">"Encontre as chaves. Evite os seguranças. Encontre uma saída."</p>
+            <div class="max-w-[680px] w-[90%] text-center p-8 flex flex-col items-center gap-5 animate-slide-up">
+                <div class="bg-[rgba(99,102,241,0.2)] text-[#818cf8] border border-[rgba(99,102,241,0.4)] px-4 py-1.5 rounded-full text-[0.8rem] font-bold tracking-[2px] uppercase">JOGO 2D DE ESCAPE</div>
+                <h1 class="font-heading text-[3.5rem] font-black tracking-[-1px] bg-[linear-gradient(135deg,#fff_0%,#cbd5e1_50%,#818cf8_100%)] bg-clip-text text-transparent leading-[1.1] [text-shadow:0_10px_30px_rgba(0,0,0,0.5)]">ESCAPE DA ESCOLA</h1>
+                <p class="text-muted text-[1.1rem] italic max-w-[480px]">"Encontre as chaves. Evite os seguranças. Encontre uma saída."</p>
 
-                <div class="actions">
-                    <button id="start-btn" class="btn btn-primary btn-glow">
-                        <span class="btn-text">JOGAR</span>
-                        <span class="btn-icon">▶</span>
+                <div class="mt-2">
+                    <button id="start-btn" class="btn-glow inline-flex items-center justify-center gap-3 px-9 py-3.5 font-heading text-xl font-extrabold rounded-[14px] cursor-pointer transition-all duration-200 uppercase tracking-wide bg-[linear-gradient(135deg,#6366f1,#4f46e5)] text-white shadow-[0_10px_25px_-5px_rgba(99,102,241,0.5)] hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-[0_15px_30px_-5px_rgba(99,102,241,0.7)] active:translate-y-px active:scale-[0.98]">
+                        <span>JOGAR</span>
+                        <span>▶</span>
                     </button>
                 </div>
 
                 <!-- Seção Como Jogar -->
-                <div class="how-to-play-card">
-                    <h3>🕹️ Como Jogar</h3>
-                    <div class="instructions-grid">
-                        <div class="instruction-item">
-                            <div class="key-badge">W A S D / ⌨️ Setas</div>
+                <div class="bg-card border border-line rounded-2xl px-6 py-5 w-full shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                    <h3 class="font-heading text-[1.1rem] text-ink mb-3.5 text-left">🕹️ Como Jogar</h3>
+                    <div class="grid grid-cols-2 gap-3 text-left">
+                        <div class="flex items-center gap-2.5 text-[0.88rem] text-muted">
+                            <div class="bg-white/10 border border-white/20 px-2 py-1 rounded-md font-mono font-bold text-[#e2e8f0] whitespace-nowrap">W A S D / ⌨️ Setas</div>
                             <span>Movimentação pelo mapa</span>
                         </div>
-                        <div class="instruction-item">
-                            <div class="icon-badge">🔑</div>
+                        <div class="flex items-center gap-2.5 text-[0.88rem] text-muted">
+                            <div class="text-xl w-8 h-8 flex items-center justify-center bg-white/[0.06] rounded-lg">🔑</div>
                             <span>Colete chaves para abrir portas trancadas</span>
                         </div>
-                        <div class="instruction-item">
-                            <div class="icon-badge">🍓</div>
+                        <div class="flex items-center gap-2.5 text-[0.88rem] text-muted">
+                            <div class="text-xl w-8 h-8 flex items-center justify-center bg-white/[0.06] rounded-lg">🍓</div>
                             <span>Pegue a frutinha para encolher e usar tubos/atalhos</span>
                         </div>
-                        <div class="instruction-item">
-                            <div class="icon-badge">👮</div>
+                        <div class="flex items-center gap-2.5 text-[0.88rem] text-muted">
+                            <div class="text-xl w-8 h-8 flex items-center justify-center bg-white/[0.06] rounded-lg">👮</div>
                             <span>Evite alunos e os cones de visão dos seguranças</span>
                         </div>
-                        <div class="instruction-item full-width">
-                            <div class="icon-badge">🚪</div>
+                        <div class="flex items-center gap-2.5 text-[0.88rem] text-muted col-span-2">
+                            <div class="text-xl w-8 h-8 flex items-center justify-center bg-white/[0.06] rounded-lg">🚪</div>
                             <span>Desbloqueie os caminhos e alcance a saída final!</span>
                         </div>
                     </div>
@@ -92,14 +94,14 @@
 
         <!-- Tela Game Over -->
         <div id="game-over-screen" class="overlay-screen hidden">
-            <div class="screen-content modal-card danger-theme">
-                <div class="modal-icon">🚨</div>
-                <h2>VOCÊ FOI PEGO!</h2>
+            <div class="w-[90%] max-w-[480px] text-center p-8 flex flex-col items-center gap-5 animate-slide-up bg-card border border-line rounded-3xl px-10 py-9 danger-theme">
+                <div class="text-[3.5rem] mb-2">🚨</div>
+                <h2 class="font-heading text-[#f87171] text-2xl font-extrabold">VOCÊ FOI PEGO!</h2>
                 <p>Um segurança ou aluno te pegou no corredor. Mantenha a atenção!</p>
-                <div class="actions">
-                    <button id="restart-btn" class="btn btn-danger">
+                <div class="mt-2">
+                    <button id="restart-btn" class="inline-flex items-center justify-center gap-3 px-9 py-3.5 font-heading text-xl font-extrabold rounded-[14px] cursor-pointer transition-all duration-200 uppercase tracking-wide bg-[linear-gradient(135deg,#ef4444,#dc2626)] text-white shadow-[0_10px_25px_-5px_rgba(239,68,68,0.5)] hover:-translate-y-0.5 hover:shadow-[0_15px_30px_-5px_rgba(239,68,68,0.7)] active:translate-y-px active:scale-[0.98]">
                         <span>TENTAR NOVAMENTE</span>
-                        <span class="btn-icon">🔄</span>
+                        <span>🔄</span>
                     </button>
                 </div>
             </div>
@@ -107,20 +109,20 @@
 
         <!-- Tela de Vitória -->
         <div id="victory-screen" class="overlay-screen hidden">
-            <div class="screen-content modal-card success-theme">
-                <div class="modal-icon">🎉</div>
-                <h2>VOCÊ ESCAPOU DA ESCOLA!</h2>
+            <div class="w-[90%] max-w-[480px] text-center p-8 flex flex-col items-center gap-5 animate-slide-up bg-card border border-line rounded-3xl px-10 py-9 success-theme">
+                <div class="text-[3.5rem] mb-2">🎉</div>
+                <h2 class="font-heading text-[#34d399] text-2xl font-extrabold">VOCÊ ESCAPOU DA ESCOLA!</h2>
                 <p>Parabéns! Você encontrou todas as chaves e conseguiu fugir com sucesso.</p>
                 
-                <div class="stats-box">
-                    <span class="stats-label">Tempo da Partida:</span>
-                    <span id="final-time" class="stats-value">00:00</span>
+                <div class="bg-black/30 border border-white/10 px-5 py-3 rounded-xl flex justify-between items-center w-full my-3">
+                    <span class="text-muted text-[0.95rem]">Tempo da Partida:</span>
+                    <span id="final-time" class="font-heading font-extrabold text-2xl text-accent">00:00</span>
                 </div>
 
-                <div class="actions">
-                    <button id="victory-restart-btn" class="btn btn-success btn-glow">
+                <div class="mt-2">
+                    <button id="victory-restart-btn" class="btn-glow inline-flex items-center justify-center gap-3 px-9 py-3.5 font-heading text-xl font-extrabold rounded-[14px] cursor-pointer transition-all duration-200 uppercase tracking-wide bg-[linear-gradient(135deg,#10b981,#059669)] text-white shadow-[0_10px_25px_-5px_rgba(16,185,129,0.5)] hover:-translate-y-0.5 hover:shadow-[0_15px_30px_-5px_rgba(16,185,129,0.7)] active:translate-y-px active:scale-[0.98]">
                         <span>JOGAR NOVAMENTE</span>
-                        <span class="btn-icon">🔄</span>
+                        <span>🔄</span>
                     </button>
                 </div>
             </div>

@@ -35,16 +35,16 @@ Desenvolvido durante o curso de **Inteligências Artificiais Generativas com Goo
 ```text
 school-escape-game/
 ├── index.html
-├── css/
-│   └── styles.css
+├── README.md
 ├── js/
+│   ├── main.js
 │   ├── game.js
+│   ├── map.js
 │   ├── player.js
 │   ├── enemies.js
 │   └── items.js
 └── assets/
-    └── img/
-        └── ...
+    └── favicon.png
 ```
 
 **Responsabilidades dos arquivos:**
@@ -52,12 +52,15 @@ school-escape-game/
 | Arquivo | Descrição |
 |---|---|
 | `index.html` | Estrutura da página e inicialização do jogo. |
-| `css/styles.css` | Estilização da interface e layout responsivo. |
+| `js/main.js` | Ponto de entrada da aplicação. |
 | `js/game.js` | Loop principal e gerenciamento do estado do jogo. |
+| `js/map.js` | Definição e renderização do mapa, paredes e colisões do cenário. |
 | `js/player.js` | Movimentação e renderização do jogador. |
 | `js/enemies.js` | Comportamento e lógica dos inimigos. |
 | `js/items.js` | Lógica de coleta e renderização dos itens. |
-| `assets/img/` | Sprites, texturas e imagens utilizadas no jogo. |
+| `assets/favicon.png` | Ícone da aba do navegador. |
+
+> A estilização da interface usa **Tailwind CSS** compilado na raiz do monorepo (`dist/output.css`). O Canvas do jogo é renderizado via JavaScript e não depende de CSS.
 
 ## 🚀 Como Executar
 
@@ -77,6 +80,12 @@ school-escape-game/
 6. O jogo será aberto no navegador.
 
 > **Observação:** também é possível abrir o arquivo `index.html` diretamente no navegador. Entretanto, utilizar o Live Server é recomendado para evitar possíveis problemas com o carregamento de recursos locais e as políticas de segurança do navegador.
+
+> **CSS:** a página carrega `../dist/output.css`, gerado pelo Tailwind CLI. Na raiz do monorepo, execute `npm install` e `npm run build:css` (ou `npm run watch:css`) antes de abrir o jogo.
+
+## 📝 Licença
+
+Distribuído sob a licença **MIT** da raiz do monorepo. Consulte o arquivo [LICENSE](../LICENSE).
 
 ## 👨‍💻 Autor
 

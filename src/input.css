@@ -1,0 +1,504 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   DESIGN TOKENS POR PROJETO
+   Cada página aplica uma classe de escopo no <body> para que o mesmo
+   dist/output.css sirva aos quatro HTMLs sem colisão de variáveis.
+   ========================================================================== */
+@layer base {
+  /* ---------- Menu principal (raiz) ---------- */
+  .project-root {
+    --c-bg: #050507;
+    --c-bg-2: #0f0f13;
+    --c-card: #16161d;
+    --c-card-hover: #1c1c26;
+    --c-badge: #0f0f13;
+    --c-border: #272733;
+    --c-border-strong: #3a3a4a;
+    --c-text: #f8fafc;
+    --c-muted: #94a3b8;
+    --c-primary: #8b5cf6;
+    --c-secondary: #b06ef0;
+    --c-accent: #10b981;
+    --c-accent-2: #06b6d4;
+    --c-warn: #f97316;
+    --c-danger: #f43f5e;
+    --c-ok: #10b981;
+    --font-heading: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  /* ---------- School Escape Game ---------- */
+  .project-school {
+    --c-bg: #0b0f19;
+    --c-bg-2: #0f172a;
+    --c-card: rgba(20, 26, 42, 0.85);
+    --c-card-hover: rgba(30, 41, 59, 0.95);
+    --c-badge: rgba(255, 255, 255, 0.1);
+    --c-border: rgba(255, 255, 255, 0.12);
+    --c-border-strong: rgba(255, 255, 255, 0.2);
+    --c-text: #f8fafc;
+    --c-muted: #94a3b8;
+    --c-primary: #6366f1;
+    --c-secondary: #4f46e5;
+    --c-accent: #fbbf24;
+    --c-accent-2: #f43f5e;
+    --c-warn: #fbbf24;
+    --c-danger: #ef4444;
+    --c-ok: #10b981;
+    --font-heading: "Outfit", sans-serif;
+    --font-body: "Inter", sans-serif;
+  }
+
+  /* ---------- Reddit Insights (dark padrão) ---------- */
+  .project-reddit {
+    --c-bg: #0b0f19;
+    --c-bg-2: #151d30;
+    --c-card: rgba(17, 24, 39, 0.7);
+    --c-card-hover: rgba(28, 38, 62, 0.85);
+    --c-badge: rgba(255, 255, 255, 0.06);
+    --c-border: rgba(255, 255, 255, 0.1);
+    --c-border-strong: rgba(255, 255, 255, 0.2);
+    --c-text: #f8fafc;
+    --c-muted: #64748b;
+    --c-primary: #ff5c00;
+    --c-secondary: #8b5cf6;
+    --c-accent: #00f2fe;
+    --c-accent-2: #4facfe;
+    --c-warn: #f59e0b;
+    --c-danger: #ec4899;
+    --c-ok: #10b981;
+    --font-heading: "Outfit", sans-serif;
+    --font-body: "Inter", sans-serif;
+  }
+
+  /* ---------- Reddit Insights (tema claro) ---------- */
+  [data-theme="light"] .project-reddit {
+    --c-bg: #f4f6fb;
+    --c-bg-2: #ffffff;
+    --c-card: #ffffff;
+    --c-card-hover: #f8fafc;
+    --c-badge: #edf2f7;
+    --c-border: #e2e8f0;
+    --c-border-strong: #cbd5e1;
+    --c-text: #0f172a;
+    --c-muted: #64748b;
+  }
+
+  /* ---------- Nexus Digital ---------- */
+  .project-nexus {
+    --c-bg: #0b0f19;
+    --c-bg-2: #121826;
+    --c-card: rgba(18, 24, 38, 0.75);
+    --c-card-hover: rgba(28, 36, 56, 0.85);
+    --c-badge: rgba(255, 255, 255, 0.05);
+    --c-border: rgba(255, 255, 255, 0.08);
+    --c-border-strong: rgba(99, 102, 241, 0.4);
+    --c-text: #f8fafc;
+    --c-muted: #94a3b8;
+    --c-primary: #6366f1;
+    --c-secondary: #8b5cf6;
+    --c-accent: #06b6d4;
+    --c-accent-2: #10b981;
+    --c-warn: #f59e0b;
+    --c-danger: #f43f5e;
+    --c-ok: #10b981;
+    --font-heading: "Outfit", sans-serif;
+    --font-body: "Plus Jakarta Sans", sans-serif;
+  }
+}
+
+/* ==========================================================================
+   COMPONENTES CUSTOMIZADOS (sem equivalente utilitário razoável)
+   ========================================================================== */
+@layer components {
+  /* Fundo com brilho ambiente do menu principal */
+  .bg-ambient-root {
+    background-image:
+      radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.08) 0%, transparent 50%);
+  }
+
+  /* Acentos temáticos dos cards do menu */
+  .theme-game { --card-accent: #10b981; --card-glow: rgba(16, 185, 129, 0.3); }
+  .theme-reddit { --card-accent: #f97316; --card-glow: rgba(249, 115, 22, 0.3); }
+  .theme-nexus { --card-accent: #8b5cf6; --card-glow: rgba(139, 92, 246, 0.3); }
+  .theme-pixel { --card-accent: #ec4899; --card-glow: rgba(236, 72, 153, 0.3); }
+  .theme-sorting { --card-accent: #f59e0b; --card-glow: rgba(245, 158, 11, 0.3); }
+}
+
+@layer components {
+  /* ---------- School Escape Game ---------- */
+  /* Classes mantidas porque o JS alterna hidden/active/inactive. */
+  .bg-ambient-school {
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(244, 63, 94, 0.12) 0%, transparent 40%);
+  }
+
+  .overlay-screen {
+    @apply absolute inset-0 flex items-center justify-center bg-[rgba(11,15,25,0.88)] backdrop-blur-[8px] z-50 opacity-0 pointer-events-none transition-opacity duration-300;
+  }
+  .overlay-screen.active { @apply opacity-100 pointer-events-auto; }
+  .overlay-screen.hidden { display: none; }
+
+  .fruit-card { @apply transition-all duration-300; }
+  .fruit-card.inactive { @apply opacity-0 -translate-y-2.5 pointer-events-none; }
+
+  .toast-card {
+    @apply absolute top-[75px] left-1/2 -translate-x-1/2 bg-[rgba(15,23,42,0.94)] border border-[rgba(251,191,36,0.7)] backdrop-blur-[10px] px-6 py-2.5 rounded-full flex items-center gap-3 z-30 text-[#fef08a] font-heading font-extrabold text-[1.05rem] pointer-events-none transition-all duration-[400ms];
+    box-shadow: 0 10px 25px -5px rgba(251, 191, 36, 0.5), 0 0 25px rgba(251, 191, 36, 0.3);
+    animation: toastBounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .toast-card.hidden { @apply opacity-0 -translate-y-5 scale-90; }
+
+  .fruit-bounce { animation: fruitBounce 1s infinite alternate ease-in-out; }
+  .btn-glow { animation: btnPulse 2s infinite ease-in-out; }
+}
+
+@layer utilities {
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease both;
+  }
+  .animate-slide-up {
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- School Escape Game ---------- */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes btnPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.4); }
+  50% { box-shadow: 0 0 35px rgba(99, 102, 241, 0.8); }
+}
+
+@keyframes fruitBounce {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-3px) scale(1.15); }
+}
+
+@keyframes toastBounce {
+  0% { opacity: 0; transform: translate(-50%, -30px) scale(0.8); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+/* ==========================================================================
+   REDDIT INSIGHTS
+   Hooks mantidos: o JS injeta cards e alterna tema/estado por classe.
+   ========================================================================== */
+@layer components {
+  .sidebar { @apply transition-transform duration-300; }
+  .nav-item svg { @apply w-5 h-5; }
+  .header-search svg,
+  .search-field-wrapper svg { @apply absolute left-3.5 top-1/2 -translate-y-1/2 text-muted w-[18px] h-[18px]; }
+
+  .status-dot { animation: pulse-green 2s infinite; }
+
+  .btn-refresh-live.loading svg { animation: spin 1s linear infinite; }
+
+  /* ---- Cards de KPI ---- */
+  .kpi-card::before {
+    content: "";
+    @apply absolute top-0 left-0 w-1 h-full bg-transparent transition-all duration-200;
+  }
+  .kpi-card.orange:hover::before { background: #ff5c00; box-shadow: 0 0 14px #ff5c00; }
+  .kpi-card.cyan:hover::before { background: #00f2fe; box-shadow: 0 0 14px #00f2fe; }
+  .kpi-card.purple:hover::before { background: #8b5cf6; box-shadow: 0 0 14px #8b5cf6; }
+  .kpi-card.green:hover::before { background: #10b981; box-shadow: 0 0 14px #10b981; }
+
+  .radial-bg { stroke: rgba(255, 255, 255, 0.08); }
+  [data-theme="light"] .radial-bg { stroke: #e2e8f0; }
+  .radial-progress { stroke-dasharray: 160; stroke-dashoffset: 40; stroke-linecap: round; transition: stroke-dashoffset 1s ease-out; }
+  .radial-progress.orange { stroke: #ff5c00; }
+  .radial-progress.cyan { stroke: #00f2fe; }
+  .radial-progress.purple { stroke: #8b5cf6; }
+  .radial-progress.green { stroke: #10b981; }
+
+  /* ---- Cards de posts gerados pelo JS ---- */
+  .post-card {
+    @apply bg-card backdrop-blur-[16px] border border-line rounded-[20px] p-6 relative transition-all duration-300 overflow-hidden flex flex-col gap-3.5 shadow-[0_4px_12px_rgba(0,0,0,0.2)];
+  }
+  .post-card::before {
+    content: "";
+    @apply absolute top-0 left-0 w-1 h-full bg-transparent transition-all duration-200;
+  }
+  .post-card.n8n-card:hover::before { background: #ff5c00; box-shadow: 0 0 14px #ff5c00; }
+  .post-card.auto-card:hover::before { background: #00f2fe; box-shadow: 0 0 14px #00f2fe; }
+  .post-card:hover { @apply bg-card-hover border-line-strong -translate-y-0.5 shadow-[0_10px_25px_rgba(0,0,0,0.35)]; }
+
+  .post-header { @apply flex justify-between items-center flex-wrap gap-3; }
+  .post-meta-badges { @apply flex items-center gap-2 flex-wrap; }
+  .rank-badge { @apply w-7 h-7 rounded-full flex items-center justify-center font-heading font-extrabold text-xs; }
+  .rank-1 { @apply bg-[rgba(245,158,11,0.2)] text-warn border border-[rgba(245,158,11,0.4)]; }
+  .rank-2 { @apply bg-slate-400/20 text-slate-300 border border-slate-400/40; }
+  .rank-3 { @apply bg-[rgba(180,83,9,0.2)] text-[#d97706] border border-[rgba(180,83,9,0.4)]; }
+  .rank-other { @apply bg-badge text-muted border border-line; }
+  .sub-badge { @apply px-2.5 py-1 rounded-full text-xs font-semibold bg-badge text-ink border border-line; }
+  .author-text { @apply text-xs text-muted; }
+  .post-title { @apply font-heading text-xl font-bold leading-[1.35] text-ink transition-all duration-200; }
+  .post-card.n8n-card .post-title:hover { color: #ff8a00; }
+  .post-card.auto-card .post-title:hover { color: #00f2fe; }
+  .post-body { @apply text-sm text-muted leading-relaxed; }
+  .post-tags { @apply flex gap-2 flex-wrap; }
+  .tag-pill { @apply text-xs px-2.5 py-[3px] rounded-full bg-badge text-muted border border-line font-medium; }
+  .post-footer { @apply flex justify-between items-center flex-wrap gap-4 pt-3.5 border-t border-line max-[580px]:flex-col max-[580px]:items-start; }
+  .metrics-pill-group { @apply flex items-center gap-2.5 flex-wrap; }
+  .metric-pill { @apply inline-flex items-center gap-1.5 px-3 py-[5px] rounded-lg text-xs font-semibold; }
+  .metric-pill.score { color: #f59e0b; background: rgba(245, 158, 11, 0.12); }
+  .metric-pill.comments { color: #38bdf8; background: rgba(56, 189, 248, 0.12); }
+  .metric-pill.ratio { color: #34d399; background: rgba(52, 211, 153, 0.12); }
+  .metric-pill.engagement { color: #ec4899; background: rgba(236, 72, 153, 0.12); border: 1px solid rgba(236, 72, 153, 0.25); }
+  .btn-open-reddit {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 max-[580px]:w-full max-[580px]:justify-center;
+    background: rgba(255, 69, 0, 0.12);
+    color: #ff5c00;
+    border: 1px solid rgba(255, 69, 0, 0.25);
+  }
+  .btn-open-reddit:hover { background: #ff4500; color: #fff; border-color: #ff4500; box-shadow: 0 4px 14px rgba(255, 69, 0, 0.4); }
+
+  .empty-state { @apply text-center px-5 py-[60px] bg-card rounded-[20px] border border-dashed border-line text-muted; }
+  .empty-state svg { @apply w-12 h-12 mb-3 opacity-50; }
+}
+
+@keyframes pulse-green {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   NEXUS DIGITAL
+   Hooks mantidos: .scrolled, .nav-menu.active, .filter-btn.active, .toast.show
+   ========================================================================== */
+@layer components {
+  .nav-link::after {
+    content: "";
+    @apply absolute bottom-0 left-0 h-0.5 w-0 rounded-sm transition-[width] duration-300;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6, #d946ef);
+  }
+  .nav-link:hover::after,
+  .nav-link.active::after { @apply w-full; }
+
+  .badge-dot { animation: pulse-dot 2s infinite; }
+  .float-card { animation: float 4s ease-in-out infinite; }
+  .float-2 { animation-delay: 2s; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.2); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ==========================================================================
+   OVERRIDES DE ESTADO
+   Ficam em @layer utilities para vencer utilitários conflitantes do HTML
+   (a camada components perde para utilities na cascata do Tailwind).
+   ========================================================================== */
+@layer utilities {
+  /* ---- Reddit Insights ---- */
+  @media (max-width: 860px) {
+    .sidebar { @apply -translate-x-full shadow-[0_0_40px_rgba(0,0,0,0.6)]; }
+    .sidebar.open { @apply translate-x-0; }
+  }
+
+  .nav-item.active {
+    @apply text-white font-semibold;
+    background: linear-gradient(135deg, rgba(255, 92, 0, 0.9), rgba(255, 138, 0, 0.9));
+    box-shadow: 0 4px 16px rgba(255, 92, 0, 0.35);
+  }
+
+  .tab-pill.active { @apply text-white; }
+  .tab-pill.all.active { background: linear-gradient(135deg, #8b5cf6, #ec4899); box-shadow: 0 4px 16px rgba(139, 92, 246, 0.35); }
+  .tab-pill.n8n.active { background: linear-gradient(135deg, #ff5c00, #ff8a00); box-shadow: 0 4px 16px rgba(255, 92, 0, 0.35); }
+  .tab-pill.auto.active { background: linear-gradient(135deg, #00f2fe, #4facfe); box-shadow: 0 4px 16px rgba(0, 242, 254, 0.3); color: #090d16; }
+
+  /* ---- Nexus Digital ---- */
+  .header.scrolled { @apply py-3 bg-[rgba(11,15,25,0.92)] backdrop-blur-xl border-b border-line; }
+
+  .filter-btn.active {
+    @apply text-white border-transparent shadow-[0_0_25px_rgba(99,102,241,0.35)];
+    background: linear-gradient(135deg, #6366f1, #8b5cf6 50%, #d946ef);
+  }
+
+  .toast.show { @apply translate-y-0 opacity-100; }
+
+  @media (max-width: 768px) {
+    .nav-menu.active { @apply left-0; }
+  }
+}
+
+/* ==========================================================================
+   PIXEL ART EDITOR
+   ========================================================================== */
+@layer components {
+  .project-pixel .pixelated {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  .project-pixel #color-picker {
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+    padding: 0;
+    background: transparent;
+  }
+  .project-pixel #color-picker::-webkit-color-swatch-wrapper { padding: 0; }
+  .project-pixel #color-picker::-webkit-color-swatch { border: none; border-radius: 0.5rem; }
+  .project-pixel #color-picker::-moz-color-swatch { border: none; border-radius: 0.5rem; }
+
+  .project-pixel .workspace-bg {
+    background-image: radial-gradient(rgba(113, 113, 122, 0.16) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .project-pixel .tool-btn[data-active="true"] {
+    background-color: #6366f1;
+    color: #ffffff;
+    border-color: #818cf8;
+    box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.35), 0 8px 20px -8px rgba(99, 102, 241, 0.65);
+  }
+
+  .project-pixel .seg-btn[data-active="true"] {
+    background-color: #27272a;
+    color: #f4f4f5;
+    border-color: #52525b;
+  }
+
+  .project-pixel .swatch-btn[data-active="true"] {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 2px #09090b, 0 0 0 4px #818cf8;
+    z-index: 1;
+  }
+}
+
+/* ==========================================================================
+   SORTING VISUALIZER
+   ========================================================================== */
+@layer components {
+  .project-sorting {
+    --bar-default-top: #64748b;
+    --bar-default-bottom: #334155;
+    --bar-compare-top: #fbbf24;
+    --bar-compare-bottom: #d97706;
+    --bar-swap-top: #fb7185;
+    --bar-swap-bottom: #e11d48;
+    --bar-sorted-top: #34d399;
+    --bar-sorted-bottom: #059669;
+    --bar-transition-ms: 120ms;
+
+    background-color: #09090b;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.14), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 85% 100%, rgba(16, 185, 129, 0.06), transparent 70%);
+    min-height: 100vh;
+  }
+
+  .project-sorting .chart-grid {
+    background-image: linear-gradient(to top, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 100% 25%;
+  }
+
+  .project-sorting .bar {
+    flex: 1 1 0%;
+    min-width: 2px;
+    background: linear-gradient(180deg, var(--bar-default-top) 0%, var(--bar-default-bottom) 100%);
+    transition:
+      height var(--bar-transition-ms) cubic-bezier(0.22, 1, 0.36, 1),
+      background 110ms ease,
+      box-shadow 140ms ease,
+      transform 110ms ease;
+    will-change: height;
+    position: relative;
+  }
+
+  .project-sorting .bar[data-state="comparing"] {
+    background: linear-gradient(180deg, var(--bar-compare-top) 0%, var(--bar-compare-bottom) 100%);
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
+    z-index: 2;
+  }
+
+  .project-sorting .bar[data-state="swapping"] {
+    background: linear-gradient(180deg, var(--bar-swap-top) 0%, var(--bar-swap-bottom) 100%);
+    box-shadow: 0 0 16px rgba(244, 63, 94, 0.55);
+    z-index: 3;
+  }
+
+  .project-sorting .bar[data-state="sorted"] {
+    background: linear-gradient(180deg, var(--bar-sorted-top) 0%, var(--bar-sorted-bottom) 100%);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.25);
+  }
+
+  .project-sorting .bar.finish-pulse {
+    transform: scaleY(1.025);
+    transform-origin: bottom;
+    box-shadow: 0 0 18px rgba(52, 211, 153, 0.55);
+  }
+
+  .project-sorting input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 9999px;
+    background: #27272a;
+    outline: none;
+    cursor: pointer;
+    transition: opacity 150ms ease;
+  }
+  .project-sorting input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: #818cf8;
+    border: 2px solid #09090b;
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.18);
+    cursor: pointer;
+    transition: transform 120ms ease, background-color 120ms ease;
+  }
+  .project-sorting input[type="range"]::-webkit-slider-thumb:hover {
+    background: #a5b4fc;
+    transform: scale(1.12);
+  }
+  .project-sorting input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: #818cf8;
+    border: 2px solid #09090b;
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.18);
+    cursor: pointer;
+    transition: transform 120ms ease, background-color 120ms ease;
+  }
+  .project-sorting input[type="range"]:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .project-sorting input[type="range"]:disabled::-webkit-slider-thumb,
+  .project-sorting input[type="range"]:disabled::-moz-range-thumb {
+    cursor: not-allowed;
+    background: #52525b;
+    box-shadow: none;
+    transform: none;
+  }
+}

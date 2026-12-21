@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visualizador de Algoritmos de Ordenação</title>
+  <link rel="stylesheet" href="../dist/output.css">
+</head>
+<body class="project-sorting text-zinc-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+  <div class="mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-4 py-8 sm:px-6 lg:px-8">
+
+    <!-- Cabeçalho e Métricas -->
+    <header class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <div class="mb-2 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/80 px-3 py-1 text-xs font-medium text-zinc-400">
+          <span id="status-dot" class="h-2 w-2 rounded-full bg-indigo-400 transition-colors"></span>
+          <span id="status-text">Pronto para ordenar</span>
+        </div>
+        <a href="../index.html" class="mb-2 inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/80 px-3 py-1 text-xs font-medium text-zinc-400 transition hover:text-zinc-100 hover:border-zinc-700">← Voltar ao Menu</a>
+        <h1 class="text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
+          Visualizador de Algoritmos de Ordenação
+        </h1>
+        <p class="mt-1 text-sm text-zinc-400">
+          Compare visualmente comparações, trocas e comportamento de cada algoritmo em tempo real.
+        </p>
+      </div>
+
+      <!-- Contadores -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex min-w-[126px] flex-col rounded-xl border border-zinc-800/90 bg-zinc-900/75 px-4 py-2.5 backdrop-blur">
+          <span class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Comparações</span>
+          <span id="comparisons-count" class="mt-0.5 font-mono text-xl font-semibold tabular-nums text-amber-400">0</span>
+        </div>
+        <div class="flex min-w-[126px] flex-col rounded-xl border border-zinc-800/90 bg-zinc-900/75 px-4 py-2.5 backdrop-blur">
+          <span class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Trocas</span>
+          <span id="swaps-count" class="mt-0.5 font-mono text-xl font-semibold tabular-nums text-rose-400">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Card Principal -->
+    <main class="overflow-hidden rounded-2xl border border-zinc-800/90 bg-zinc-900/65 shadow-2xl shadow-black/40 backdrop-blur-sm">
+
+      <!-- Barra de Controles -->
+      <section class="border-b border-zinc-800/80 bg-zinc-950/40 p-4 sm:p-5">
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
+
+          <!-- Seletor de Algoritmo -->
+          <div class="lg:col-span-3">
+            <label for="algorithm-select" class="mb-1.5 block text-xs font-medium text-zinc-400">
+              Algoritmo
+            </label>
+            <div class="relative">
+              <select
+                id="algorithm-select"
+                class="w-full appearance-none rounded-xl border border-zinc-700/80 bg-zinc-900 px-3.5 py-2.5 pr-9 text-sm font-medium text-zinc-100 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/25 disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                <option value="bubble">Bubble Sort</option>
+                <option value="selection">Selection Sort</option>
+                <option value="insertion">Insertion Sort</option>
+                <option value="quick">Quick Sort</option>
+              </select>
+              <svg
+                class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Slider: Tamanho do Array -->
+          <div class="sm:col-span-1 lg:col-span-2">
+            <div class="mb-2 flex items-center justify-between text-xs">
+              <label for="size-slider" class="font-medium text-zinc-400">Tamanho</label>
+              <span id="size-value" class="font-mono font-medium tabular-nums text-zinc-200">40</span>
+            </div>
+            <div class="flex h-10 items-center">
+              <input id="size-slider" type="range" min="10" max="100" value="40" class="w-full" />
+            </div>
+          </div>
+
+          <!-- Slider: Velocidade -->
+          <div class="sm:col-span-1 lg:col-span-2">
+            <div class="mb-2 flex items-center justify-between text-xs">
+              <label for="speed-slider" class="font-medium text-zinc-400">Velocidade</label>
+              <span id="speed-value" class="font-mono font-medium tabular-nums text-zinc-200">65%</span>
+            </div>
+            <div class="flex h-10 items-center">
+              <input id="speed-slider" type="range" min="1" max="100" value="65" class="w-full" />
+            </div>
+          </div>
+
+          <!-- Botões de Ação -->
+          <div class="flex flex-wrap gap-2 lg:col-span-5 lg:justify-end">
+            <button
+              id="generate-btn"
+              type="button"
+              class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-zinc-700/80 bg-zinc-800/80 px-3.5 py-2.5 text-sm font-medium text-zinc-100 transition hover:border-zinc-600 hover:bg-zinc-700/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 active:scale-[0.98] sm:flex-none"
+            >
+              <svg class="h-4 w-4 text-zinc-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                <path d="M16 16h5v5" />
+              </svg>
+              <span>Gerar novo array</span>
+            </button>
+
+            <button
+              id="sort-btn"
+              type="button"
+              class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-indigo-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none sm:flex-none"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.14v14l11-7-11-7z" />
+              </svg>
+              <span>Ordenar</span>
+            </button>
+
+            <button
+              id="reset-btn"
+              type="button"
+              disabled
+              class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-zinc-700/80 bg-zinc-900 px-3.5 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-rose-500/50 hover:bg-rose-500/10 hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-zinc-700/80 disabled:hover:bg-zinc-900 disabled:hover:text-zinc-200 sm:flex-none"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="6" y="6" width="12" height="12" rx="2" />
+              </svg>
+              <span>Parar/Resetar</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Área do Gráfico de Barras -->
+      <section class="relative px-4 pt-6 pb-4 sm:px-6 sm:pt-8 sm:pb-5">
+        <div
+          id="bars-container"
+          class="chart-grid flex h-[280px] w-full items-end justify-center border-b border-zinc-700/70 px-1 sm:h-[360px] md:h-[420px]"
+          aria-label="Gráfico de barras representando os valores do array"
+        ></div>
+      </section>
+
+      <!-- Rodapé do Card: Legenda e Info do Algoritmo -->
+      <footer class="flex flex-col gap-3 border-t border-zinc-800/80 bg-zinc-950/35 px-4 py-3.5 text-xs text-zinc-400 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div class="flex items-center gap-2">
+            <span class="h-2.5 w-2.5 rounded-sm bg-gradient-to-b from-slate-500 to-slate-700"></span>
+            <span>Padrão</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="h-2.5 w-2.5 rounded-sm bg-gradient-to-b from-amber-400 to-amber-600 shadow-[0_0_8px_rgba(245,158,11,0.5)]"></span>
+            <span>Em comparação</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="h-2.5 w-2.5 rounded-sm bg-gradient-to-b from-rose-400 to-rose-600 shadow-[0_0_8px_rgba(244,63,94,0.5)]"></span>
+            <span>Trocando de posição</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="h-2.5 w-2.5 rounded-sm bg-gradient-to-b from-emerald-400 to-emerald-600 shadow-[0_0_8px_rgba(16,185,129,0.45)]"></span>
+            <span>Já ordenada</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 font-mono text-[11px] text-zinc-400">
+          <span id="algo-complexity-label">Complexidade média:</span>
+          <span id="algo-complexity" class="rounded-md border border-zinc-800 bg-zinc-900 px-2 py-0.5 text-indigo-300">O(n²)</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

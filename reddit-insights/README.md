@@ -48,7 +48,7 @@ Desenvolvedores, engenheiros de automação e gestores de tecnologia frequenteme
 1. **Extração de Dados (`python/reddit_extractor.py`)**: Realiza requisições estruturadas para os feeds públicos do Reddit, filtrando discussões recentes sobre *n8n* e *automação*.
 2. **Algoritmo de Engajamento**: Aplica uma fórmula ponderada para calcular o índice de engajamento:
    $$\text{Engajamento} = \text{Score} + (\text{Comentários} \times 1.5) + (\text{Upvote Ratio} \times 5)$$
-3. **Dashboard Frontend (`index.html`, `src/styles/`, `src/js/`)**: Apresenta os dados visualmente através de cards de métricas (KPIs), gráficos de curvas de engajamento com Chart.js, feed responsivo com links diretos e filtros instantâneos.
+3. **Dashboard Frontend (`index.html`, `js/app.js`)**: Apresenta os dados visualmente através de cards de métricas (KPIs), gráficos de curvas de engajamento com Chart.js, feed responsivo com links diretos e filtros instantâneos.
 
 ---
 
@@ -83,18 +83,19 @@ A interface foi projetada com base nas melhores práticas de UI/UX para dashboar
 ## 📁 Estrutura de Pastas
 
 ```text
-reddit-tech-insights/
+reddit-insights/
 ├── index.html                  # Página principal do dashboard
 ├── README.md                   # Documentação completa do projeto
-├── src/
-│   ├── styles/
-│   │   └── styles.css          # Estilização completa, variáveis e temas
-│   └── js/
-│       └── app.js              # Lógica do dashboard, gráficos e persistência
+├── .gitignore                  # Ignora __pycache__, .env, .venv etc.
+├── js/
+│   └── app.js                  # Lógica do dashboard, gráficos e persistência
 └── python/
     ├── reddit_extractor.py     # Script extrator de dados do Reddit
-    └── extracted_data.json     # Dataset gerado pela extração (gerado ao rodar)
+    └── extracted_data.json     # Dataset gerado pela extração (gerado em execução, NÃO versionado)
 ```
+
+> `python/extracted_data.json` é produzido ao rodar o extrator e não faz parte do controle de versão.
+> A estilização usa **Tailwind CSS** compilado na raiz do monorepo (`../dist/output.css`); o Chart.js continua renderizando os gráficos via Canvas.
 
 ---
 
@@ -137,6 +138,8 @@ Por ser uma aplicação web vanilla (HTML5, CSS3, JavaScript):
    python -m http.server 8080
    ```
    - Acesse `http://localhost:8080` no navegador.
+
+> **CSS (Tailwind):** a página carrega `../dist/output.css`. Na raiz do monorepo, rode `npm install` e `npm run build:css` (ou `npm run watch:css`) antes de abrir o dashboard.
 
 ---
 
@@ -183,4 +186,4 @@ Estudos em Inteligência Artificial Generativa.
 
 ## 📝 Licença
 
-Este projeto está sob a licença [MIT](https://opensource.org/licenses/MIT).
+Este projeto está sob a licença **MIT** da raiz do monorepo. Consulte o arquivo [LICENSE](../LICENSE).

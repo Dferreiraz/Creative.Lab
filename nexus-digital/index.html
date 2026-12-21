@@ -2,47 +2,49 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nexus Digital | Soluções Tecnológicas & Serviços Digitais</title>
     <meta name="description" content="Transforme seu negócio com nossos serviços de desenvolvimento web, design UI/UX, inteligência artificial e marketing digital. Soluções sob medida para sua empresa.">
-    
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- Tailwind gerado na raiz do monorepo -->
+    <link rel="stylesheet" href="../dist/output.css">
 </head>
-<body>
+<body class="project-nexus bg-bg text-ink font-body leading-relaxed overflow-x-hidden">
 
     <!-- Header / Navegação -->
-    <header class="header" id="header">
-        <div class="container nav-container">
-            <a href="#" class="logo">
-                <div class="logo-icon"><i class="fa-solid fa-cube"></i></div>
-                <span>Nexus<strong>Digital</strong></span>
+    <header class="header fixed top-0 left-0 w-full z-[1000] py-[18px] bg-[rgba(11,15,25,0.6)] backdrop-blur-md border-b border-white/5 transition-all duration-300" id="header">
+        <div class="w-full max-w-[1240px] mx-auto px-6 flex items-center justify-between gap-10 max-[900px]:gap-5">
+            <a href="#" class="flex items-center gap-2.5 font-heading text-[1.35rem] font-bold text-white shrink-0">
+                <div class="w-[38px] h-[38px] rounded-[10px] bg-[linear-gradient(135deg,#7c3aed,#a855f7)] flex items-center justify-center text-[1.1rem] text-white shadow-[0_0_20px_rgba(124,58,237,0.4)]"><i class="fa-solid fa-cube"></i></div>
+                <span>Nexus<strong class="text-accent">Digital</strong></span>
             </a>
-            
-            <nav class="nav-menu" id="nav-menu">
-                <ul class="nav-list">
-                    <li><a href="#home" class="nav-link active">Início</a></li>
-                    <li><a href="#servicos" class="nav-link">Serviços</a></li>
-                    <li><a href="#diferenciais" class="nav-link">Diferenciais</a></li>
-                    <li><a href="#processo" class="nav-link">Como Funciona</a></li>
-                    <li><a href="#planos" class="nav-link">Planos</a></li>
-                    <li><a href="#depoimentos" class="nav-link">Depoimentos</a></li>
-                    <li><a href="#contato" class="nav-link">Contato</a></li>
+
+            <nav class="nav-menu flex-1 flex justify-center max-md:fixed max-md:top-20 max-md:-left-full max-md:w-full max-md:h-[calc(100vh-80px)] max-md:bg-[rgba(11,15,25,0.98)] max-md:backdrop-blur-xl max-md:p-10 max-md:transition-all max-md:duration-300 max-md:z-[999]" id="nav-menu">
+                <ul class="flex items-center gap-7 list-none max-md:flex-col max-md:gap-6 max-md:items-center max-md:text-xl">
+                    <li><a href="#home" class="nav-link active relative text-sm font-medium text-muted hover:text-white py-1.5 transition-colors whitespace-nowrap">Início</a></li>
+                    <li><a href="#servicos" class="nav-link relative text-sm font-medium text-muted hover:text-white py-1.5 transition-colors whitespace-nowrap">Serviços</a></li>
+                    <li><a href="#diferenciais" class="nav-link relative text-sm font-medium text-muted hover:text-white py-1.5 transition-colors whitespace-nowrap">Diferenciais</a></li>
+                    <li><a href="#processo" class="nav-link relative text-sm font-medium text-muted hover:text-white py-1.5 transition-colors whitespace-nowrap">Como Funciona</a></li>
+                    <li><a href="#planos" class="nav-link relative text-sm font-medium text-muted hover:text-white py-1.5 transition-colors whitespace-nowrap">Planos</a></li>
+                    <li><a href="#depoimentos" class="nav-link relative text-sm font-medium text-muted hover:text-white py-1.5 transition-colors whitespace-nowrap">Depoimentos</a></li>
+                    <li><a href="#contato" class="nav-link relative text-sm font-medium text-muted hover:text-white py-1.5 transition-colors whitespace-nowrap">Contato</a></li>
                 </ul>
             </nav>
-            
-            <div class="nav-actions">
-                <a href="#contato" class="btn btn-outline nav-btn-hide">Falar com Consultor</a>
-                <a href="#orcamento" class="btn btn-primary open-modal-btn">Solicitar Orçamento</a>
-                <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir Menu">
+
+            <div class="flex items-center gap-3.5 shrink-0">
+                <a href="../index.html" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[10px] border border-line text-muted text-[0.88rem] font-semibold transition hover:text-white hover:border-white/50 hover:bg-white/5 whitespace-nowrap">← Menu</a>
+                <a href="#contato" class="btn btn-outline nav-btn-hide px-5 py-2.5 border-[1.5px] border-white/20 rounded-[10px] bg-transparent text-white text-[0.88rem] font-semibold transition-all duration-200 hover:border-white/50 hover:bg-white/5 whitespace-nowrap max-[900px]:hidden">Falar com Consultor</a>
+                <a href="#orcamento" class="btn btn-primary open-modal-btn px-[22px] py-2.5 rounded-[10px] bg-[linear-gradient(135deg,#7c3aed,#ec4899)] text-white text-[0.88rem] font-semibold transition-all duration-200 shadow-[0_4px_15px_rgba(124,58,237,0.3)] hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(124,58,237,0.5)] whitespace-nowrap">Solicitar Orçamento</a>
+                <button class="mobile-toggle hidden max-md:block bg-transparent border-none text-ink text-[1.4rem] cursor-pointer p-2" id="mobile-toggle" aria-label="Abrir Menu">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
@@ -50,66 +52,66 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="ambient-glow glow-1"></div>
-        <div class="ambient-glow glow-2"></div>
-        
-        <div class="container hero-container">
-            <div class="hero-content">
-                <div class="badge">
-                    <span class="badge-dot"></span>
-                    <span>Inovação & Alta Performance</span>
+    <section class="pt-[170px] pb-[100px] relative" id="home">
+        <div class="absolute w-[500px] h-[500px] rounded-full blur-[140px] opacity-25 pointer-events-none z-0 -top-[100px] -left-[100px] bg-brand"></div>
+        <div class="absolute w-[500px] h-[500px] rounded-full blur-[140px] opacity-25 pointer-events-none z-0 top-[200px] -right-[100px] bg-brand2"></div>
+
+        <div class="w-full max-w-[1240px] mx-auto px-6 grid grid-cols-[1.1fr_0.9fr] gap-10 items-center max-[1024px]:grid-cols-1 max-[1024px]:gap-[50px]">
+            <div>
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[rgba(99,102,241,0.1)] border border-[rgba(99,102,241,0.25)] text-[0.85rem] font-semibold text-[#a5b4fc] mb-6">
+                    <span class="badge-dot w-2 h-2 rounded-full bg-accent shadow-[0_0_10px_#06b6d4]"></span>
+                    <span>Inovação &amp; Alta Performance</span>
                 </div>
-                <h1 class="hero-title">
-                    Transformamos ideias em <span class="gradient-text">Experiências Digitais</span> de alto impacto.
+                <h1 class="hero-title font-heading text-[3.4rem] font-extrabold leading-[1.15] mb-5 tracking-[-0.5px] max-[1024px]:text-[2.8rem] max-[480px]:text-[2.1rem]">
+                    Transformamos ideias em <span class="bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] bg-clip-text text-transparent">Experiências Digitais</span> de alto impacto.
                 </h1>
-                <p class="hero-description">
+                <p class="text-xl text-muted mb-9 max-w-[540px]">
                     Oferecemos um ecossistema completo de serviços estratégicos em tecnologia, design e inteligência artificial para escalar o seu negócio e acelerar seus resultados.
                 </p>
-                <div class="hero-buttons">
-                    <a href="#servicos" class="btn btn-primary btn-lg">
+                <div class="flex gap-4 mb-12 flex-wrap">
+                    <a href="#servicos" class="inline-flex items-center justify-center gap-2.5 px-[34px] py-4 font-heading font-semibold text-[1.05rem] rounded-[14px] cursor-pointer transition-all duration-300 bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] text-white shadow-[0_0_25px_rgba(99,102,241,0.35)] hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(99,102,241,0.5)]">
                         <span>Explorar Serviços</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </a>
-                    <a href="#contato" class="btn btn-secondary btn-lg">
+                    <a href="#contato" class="inline-flex items-center justify-center gap-2.5 px-[34px] py-4 font-heading font-semibold text-[1.05rem] rounded-[14px] cursor-pointer transition-all duration-300 bg-white/[0.08] text-ink border border-line backdrop-blur-[10px] hover:bg-white/15 hover:border-white/20 hover:-translate-y-0.5">
                         <i class="fa-brands fa-whatsapp"></i>
                         <span>Atendimento Rápido</span>
                     </a>
                 </div>
-                
-                <div class="hero-trust">
-                    <p class="trust-title">Empresas e parceiros que confiam em nós:</p>
-                    <div class="trust-logos">
-                        <span><i class="fa-solid fa-bolt"></i> TechCorp</span>
-                        <span><i class="fa-solid fa-chart-line"></i> GrowthX</span>
-                        <span><i class="fa-solid fa-layer-group"></i> StackLab</span>
-                        <span><i class="fa-solid fa-shield-halved"></i> CyberGuard</span>
+
+                <div class="border-t border-line pt-6">
+                    <p class="text-[0.85rem] text-muted mb-3 uppercase tracking-wider">Empresas e parceiros que confiam em nós:</p>
+                    <div class="flex gap-7 items-center text-muted font-semibold text-[1.05rem] flex-wrap">
+                        <span class="flex items-center gap-2 opacity-70 transition hover:opacity-100 hover:text-white"><i class="fa-solid fa-bolt"></i> TechCorp</span>
+                        <span class="flex items-center gap-2 opacity-70 transition hover:opacity-100 hover:text-white"><i class="fa-solid fa-chart-line"></i> GrowthX</span>
+                        <span class="flex items-center gap-2 opacity-70 transition hover:opacity-100 hover:text-white"><i class="fa-solid fa-layer-group"></i> StackLab</span>
+                        <span class="flex items-center gap-2 opacity-70 transition hover:opacity-100 hover:text-white"><i class="fa-solid fa-shield-halved"></i> CyberGuard</span>
                     </div>
                 </div>
             </div>
 
-            <div class="hero-visual">
-                <div class="hero-image-wrapper">
-                    <img src="assets/images/hero.jpg" alt="Equipe de tecnologia Nexus Digital desenvolvendo serviços inovadores" class="hero-img">
-                    
+            <div class="relative">
+                <div class="hero-image-wrapper group relative rounded-3xl overflow-hidden border border-line shadow-[0_20px_25px_-5px_rgba(0,0,0,0.5),0_8px_10px_-6px_rgba(0,0,0,0.5)]">
+                    <img src="assets/images/hero.jpg" alt="Equipe de tecnologia Nexus Digital desenvolvendo serviços inovadores" class="hero-img w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+
                     <!-- Floating Cards Decorativos -->
-                    <div class="glass-card float-card float-1">
-                        <div class="float-icon icon-success">
+                    <div class="glass-card float-card float-1 absolute p-4 px-5 flex items-center gap-3.5 z-[2] bg-[rgba(18,24,38,0.85)] backdrop-blur-[16px] border border-white/15 rounded-[14px] shadow-[0_20px_25px_-5px_rgba(0,0,0,0.5)] top-5 -left-5 max-[480px]:hidden">
+                        <div class="w-11 h-11 rounded-lg flex items-center justify-center text-xl bg-[rgba(16,185,129,0.15)] text-accent2">
                             <i class="fa-solid fa-chart-pie"></i>
                         </div>
-                        <div class="float-info">
-                            <span class="float-value">+340%</span>
-                            <span class="float-label">Crescimento Médio</span>
+                        <div>
+                            <span class="block font-heading font-bold text-[1.1rem]">+340%</span>
+                            <span class="text-xs text-muted">Crescimento Médio</span>
                         </div>
                     </div>
-                    
-                    <div class="glass-card float-card float-2">
-                        <div class="float-icon icon-purple">
+
+                    <div class="glass-card float-card float-2 absolute p-4 px-5 flex items-center gap-3.5 z-[2] bg-[rgba(18,24,38,0.85)] backdrop-blur-[16px] border border-white/15 rounded-[14px] shadow-[0_20px_25px_-5px_rgba(0,0,0,0.5)] bottom-[30px] -right-5 max-[480px]:hidden">
+                        <div class="w-11 h-11 rounded-lg flex items-center justify-center text-xl bg-[rgba(139,92,246,0.15)] text-brand2">
                             <i class="fa-solid fa-wand-magic-sparkles"></i>
                         </div>
-                        <div class="float-info">
-                            <span class="float-value">IA & Automação</span>
-                            <span class="float-label">Serviços Inteligentes</span>
+                        <div>
+                            <span class="block font-heading font-bold text-[1.1rem]">IA &amp; Automação</span>
+                            <span class="text-xs text-muted">Serviços Inteligentes</span>
                         </div>
                     </div>
                 </div>
@@ -118,179 +120,179 @@
     </section>
 
     <!-- Stat Bar Section -->
-    <section class="stats-section">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <h3 class="stat-number" data-target="250">250+</h3>
-                    <p class="stat-label">Projetos Entregues</p>
+    <section class="bg-[rgba(18,24,38,0.6)] border-y border-line py-10 backdrop-blur-[10px]">
+        <div class="w-full max-w-[1240px] mx-auto px-6">
+            <div class="grid grid-cols-4 gap-[30px] text-center max-md:grid-cols-2 max-md:gap-5">
+                <div>
+                    <h3 class="font-heading text-[2.8rem] font-extrabold bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] bg-clip-text text-transparent mb-1.5" data-target="250">250+</h3>
+                    <p class="text-[0.95rem] text-muted font-medium">Projetos Entregues</p>
                 </div>
-                <div class="stat-card">
-                    <h3 class="stat-number" data-target="99">99.4%</h3>
-                    <p class="stat-label">Satisfação dos Clientes</p>
+                <div>
+                    <h3 class="font-heading text-[2.8rem] font-extrabold bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] bg-clip-text text-transparent mb-1.5" data-target="99">99.4%</h3>
+                    <p class="text-[0.95rem] text-muted font-medium">Satisfação dos Clientes</p>
                 </div>
-                <div class="stat-card">
-                    <h3 class="stat-number" data-target="15">15+</h3>
-                    <p class="stat-label">Prêmios de Inovação</p>
+                <div>
+                    <h3 class="font-heading text-[2.8rem] font-extrabold bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] bg-clip-text text-transparent mb-1.5" data-target="15">15+</h3>
+                    <p class="text-[0.95rem] text-muted font-medium">Prêmios de Inovação</p>
                 </div>
-                <div class="stat-card">
-                    <h3 class="stat-number" data-target="24">24/7</h3>
-                    <p class="stat-label">Suporte Dedicado</p>
+                <div>
+                    <h3 class="font-heading text-[2.8rem] font-extrabold bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] bg-clip-text text-transparent mb-1.5" data-target="24">24/7</h3>
+                    <p class="text-[0.95rem] text-muted font-medium">Suporte Dedicado</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Services Section (Cards Principal) -->
-    <section class="section servicos-section" id="servicos">
-        <div class="container">
-            <div class="section-header center">
-                <span class="section-subtitle">O Que Fazemos</span>
-                <h2 class="section-title">Nossa Cartela de <span class="gradient-text">Serviços Especializados</span></h2>
-                <p class="section-description">
+    <section class="py-[100px] relative bg-[radial-gradient(circle_at_50%_0%,rgba(99,102,241,0.08)_0%,transparent_70%)]" id="servicos">
+        <div class="w-full max-w-[1240px] mx-auto px-6">
+            <div class="mb-[60px] text-center max-w-[720px] mx-auto">
+                <span class="inline-block font-heading text-sm font-bold uppercase tracking-[1.5px] text-accent mb-3 bg-[rgba(6,182,212,0.1)] px-4 py-1.5 rounded-full border border-[rgba(6,182,212,0.2)]">O Que Fazemos</span>
+                <h2 class="font-heading text-[2.5rem] font-extrabold leading-tight mb-4 max-[480px]:text-[1.9rem]">Nossa Cartela de <span class="bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] bg-clip-text text-transparent">Serviços Especializados</span></h2>
+                <p class="text-lg text-muted">
                     Soluções sob medida para impulsionar a presença digital, otimizar processos e gerar mais conversões para o seu negócio.
                 </p>
-                
+
                 <!-- Category Filter Buttons -->
-                <div class="filter-buttons">
-                    <button class="filter-btn active" data-filter="all">Todos os Serviços</button>
-                    <button class="filter-btn" data-filter="dev">Desenvolvimento</button>
-                    <button class="filter-btn" data-filter="design">Design & UX</button>
-                    <button class="filter-btn" data-filter="marketing">Marketing & SEO</button>
-                    <button class="filter-btn" data-filter="ai">IA & Automação</button>
+                <div class="flex justify-center gap-3 mt-8 flex-wrap">
+                    <button class="filter-btn active px-[22px] py-2.5 rounded-full bg-white/5 border border-line text-muted font-heading font-semibold text-sm cursor-pointer transition" data-filter="all">Todos os Serviços</button>
+                    <button class="filter-btn px-[22px] py-2.5 rounded-full bg-white/5 border border-line text-muted font-heading font-semibold text-sm cursor-pointer transition" data-filter="dev">Desenvolvimento</button>
+                    <button class="filter-btn px-[22px] py-2.5 rounded-full bg-white/5 border border-line text-muted font-heading font-semibold text-sm cursor-pointer transition" data-filter="design">Design &amp; UX</button>
+                    <button class="filter-btn px-[22px] py-2.5 rounded-full bg-white/5 border border-line text-muted font-heading font-semibold text-sm cursor-pointer transition" data-filter="marketing">Marketing &amp; SEO</button>
+                    <button class="filter-btn px-[22px] py-2.5 rounded-full bg-white/5 border border-line text-muted font-heading font-semibold text-sm cursor-pointer transition" data-filter="ai">IA &amp; Automação</button>
                 </div>
             </div>
 
-            <div class="services-grid">
+            <div class="grid grid-cols-[repeat(auto-fill,minmax(350px,1fr))] gap-[30px]">
                 <!-- Card 1 -->
-                <div class="service-card" data-category="dev">
-                    <div class="card-badge">Mais Solicitado</div>
-                    <div class="card-icon icon-blue">
+                <div class="service-card group bg-card border border-line rounded-3xl px-[30px] py-9 relative transition-all duration-300 flex flex-col overflow-hidden backdrop-blur-md hover:-translate-y-2 hover:border-line-strong hover:shadow-[0_20px_40px_rgba(0,0,0,0.4),0_0_25px_rgba(99,102,241,0.35)] hover:bg-card-hover before:absolute before:top-0 before:left-0 before:w-full before:h-[3px] before:bg-[linear-gradient(135deg,#6366f1,#8b5cf6,#d946ef)] before:opacity-0 before:transition before:duration-300 hover:before:opacity-100" data-category="dev">
+                    <div class="absolute top-6 right-6 px-3 py-1 rounded-full text-xs font-bold uppercase bg-[rgba(99,102,241,0.15)] text-brand border border-[rgba(99,102,241,0.3)]">Mais Solicitado</div>
+                    <div class="w-[60px] h-[60px] rounded-[14px] flex items-center justify-center text-[1.6rem] mb-6 bg-[rgba(99,102,241,0.12)] text-brand">
                         <i class="fa-solid fa-code"></i>
                     </div>
-                    <h3 class="card-title">Desenvolvimento Web & Apps</h3>
-                    <p class="card-text">
+                    <h3 class="font-heading text-[1.4rem] font-bold mb-3">Desenvolvimento Web &amp; Apps</h3>
+                    <p class="text-muted text-[0.95rem] mb-6 grow">
                         Criação de sites institucionais, landing pages de alta conversão, e-commerce e aplicativos móveis rápidos, seguros e responsivos.
                     </p>
-                    <ul class="card-features">
-                        <li><i class="fa-solid fa-check"></i> Sites & Web Apps Responsivos</li>
-                        <li><i class="fa-solid fa-check"></i> Código Otimizado para SEO</li>
-                        <li><i class="fa-solid fa-check"></i> Integração com APIs & Pagamentos</li>
+                    <ul class="mb-7 flex flex-col gap-2.5 border-t border-white/5 pt-5">
+                        <li class="flex items-center gap-2.5 text-sm text-muted"><i class="fa-solid fa-check text-accent2 text-[0.8rem]"></i> Sites &amp; Web Apps Responsivos</li>
+                        <li class="flex items-center gap-2.5 text-sm text-muted"><i class="fa-solid fa-check text-accent2 text-[0.8rem]"></i> Código Otimizado para SEO</li>
+                        <li class="flex items-center gap-2.5 text-sm text-muted"><i class="fa-solid fa-check text-accent2 text-[0.8rem]"></i> Integração com APIs &amp; Pagamentos</li>
                     </ul>
-                    <div class="card-footer">
-                        <span class="price-tag">A partir de <strong>R$ 1.490</strong></span>
-                        <a href="#contato" class="card-btn" onclick="selectService('Desenvolvimento Web')">
+                    <div class="flex items-center justify-between pt-[18px] border-t border-line">
+                        <span class="text-[0.85rem] text-muted">A partir de <strong class="block text-[1.1rem] text-ink font-heading">R$ 1.490</strong></span>
+                        <a href="#contato" class="inline-flex items-center gap-1.5 font-heading font-bold text-sm text-brand transition hover:text-accent hover:translate-x-1" onclick="selectService('Desenvolvimento Web')">
                             Contratar <i class="fa-solid fa-chevron-right"></i>
                         </a>
                     </div>
                 </div>
 
                 <!-- Card 2 -->
-                <div class="service-card" data-category="design">
-                    <div class="card-icon icon-purple">
+                <div class="service-card group bg-card border border-line rounded-3xl px-[30px] py-9 relative transition-all duration-300 flex flex-col overflow-hidden backdrop-blur-md hover:-translate-y-2 hover:border-line-strong hover:shadow-[0_20px_40px_rgba(0,0,0,0.4),0_0_25px_rgba(99,102,241,0.35)] hover:bg-card-hover before:absolute before:top-0 before:left-0 before:w-full before:h-[3px] before:bg-[linear-gradient(135deg,#6366f1,#8b5cf6,#d946ef)] before:opacity-0 before:transition before:duration-300 hover:before:opacity-100" data-category="design">
+                    <div class="w-[60px] h-[60px] rounded-[14px] flex items-center justify-center text-[1.6rem] mb-6 bg-[rgba(139,92,246,0.12)] text-brand2">
                         <i class="fa-solid fa-pen-ruler"></i>
                     </div>
-                    <h3 class="card-title">Design UI/UX & Identity</h3>
-                    <p class="card-text">
+                    <h3 class="font-heading text-[1.4rem] font-bold mb-3">Design UI/UX &amp; Identity</h3>
+                    <p class="text-muted text-[0.95rem] mb-6 grow">
                         Projetamos interfaces modernas e intuitivas focadas na experiência do usuário e no fortalecimento do branding da sua marca.
                     </p>
-                    <ul class="card-features">
-                        <li><i class="fa-solid fa-check"></i> Protótipos Interativos no Figma</li>
-                        <li><i class="fa-solid fa-check"></i> Redesign Completo de Marcas</li>
-                        <li><i class="fa-solid fa-check"></i> Design System Reutilizável</li>
+                    <ul class="mb-7 flex flex-col gap-2.5 border-t border-white/5 pt-5">
+                        <li class="flex items-center gap-2.5 text-sm text-muted"><i class="fa-solid fa-check text-accent2 text-[0.8rem]"></i> Protótipos Interativos no Figma</li>
+                        <li class="flex items-center gap-2.5 text-sm text-muted"><i class="fa-solid fa-check text-accent2 text-[0.8rem]"></i> Redesign Completo de Marcas</li>
+                        <li class="flex items-center gap-2.5 text-sm text-muted"><i class="fa-solid fa-check text-accent2 text-[0.8rem]"></i> Design System Reutilizável</li>
                     </ul>
-                    <div class="card-footer">
-                        <span class="price-tag">A partir de <strong>R$ 1.190</strong></span>
-                        <a href="#contato" class="card-btn" onclick="selectService('Design UI/UX')">
+                    <div class="flex items-center justify-between pt-[18px] border-t border-line">
+                        <span class="text-[0.85rem] text-muted">A partir de <strong class="block text-[1.1rem] text-ink font-heading">R$ 1.190</strong></span>
+                        <a href="#contato" class="inline-flex items-center gap-1.5 font-heading font-bold text-sm text-brand transition hover:text-accent hover:translate-x-1" onclick="selectService('Design UI/UX')">
                             Contratar <i class="fa-solid fa-chevron-right"></i>
                         </a>
                     </div>
                 </div>
 
                 <!-- Card 3 -->
-                <div class="service-card" data-category="marketing">
-                    <div class="card-icon icon-emerald">
+                <div class="service-card group bg-card border border-line rounded-3xl px-[30px] py-9 relative transition-all duration-300 flex flex-col overflow-hidden backdrop-blur-md hover:-translate-y-2 hover:border-line-strong hover:shadow-[0_20px_40px_rgba(0,0,0,0.4),0_0_25px_rgba(99,102,241,0.35)] hover:bg-card-hover before:absolute before:top-0 before:left-0 before:w-full before:h-[3px] before:bg-[linear-gradient(135deg,#6366f1,#8b5cf6,#d946ef)] before:opacity-0 before:transition before:duration-300 hover:before:opacity-100" data-category="marketing">
+                    <div class="w-[60px] h-[60px] rounded-[14px] flex items-center justify-center text-[1.6rem] mb-6 bg-[rgba(16,185,129,0.12)] text-accent2">
                         <i class="fa-solid fa-bullhorn"></i>
                     </div>
-                    <h3 class="card-title">Marketing Digital & Tráfego</h3>
-                    <p class="card-text">
+                    <h3 class="font-heading text-[1.4rem] font-bold mb-3">Marketing Digital &amp; Tráfego</h3>
+                    <p class="text-muted text-[0.95rem] mb-6 grow">
                         Estratégias avançadas de tráfego pago (Google Ads, Meta Ads), inbound marketing e funis de vendas direcionados a clientes qualificados.
                     </p>
-                    <ul class="card-features">
-                        <li><i class="fa-solid fa-check"></i> Gestão de Campanhas de Anúncios</li>
-                        <li><i class="fa-solid fa-check"></i> Otimização de Conversão (CRO)</li>
-                        <li><i class="fa-solid fa-check"></i> Relatórios Mensais com Métricas</li>
+                    <ul class="mb-7 flex flex-col gap-2.5 border-t border-white/5 pt-5">
+                        <li class="flex items-center gap-2.5 text-sm text-muted"><i class="fa-solid fa-check text-accent2 text-[0.8rem]"></i> Gestão de Campanhas de Anúncios</li>
+                        <li class="flex items-center gap-2.5 text-sm text-muted"><i class="fa-solid fa-check text-accent2 text-[0.8rem]"></i> Otimização de Conversão (CRO)</li>
+                        <li class="flex items-center gap-2.5 text-sm text-muted"><i class="fa-solid fa-check text-accent2 text-[0.8rem]"></i> Relatórios Mensais com Métricas</li>
                     </ul>
-                    <div class="card-footer">
-                        <span class="price-tag">A partir de <strong>R$ 990/mês</strong></span>
-                        <a href="#contato" class="card-btn" onclick="selectService('Marketing Digital')">
+                    <div class="flex items-center justify-between pt-[18px] border-t border-line">
+                        <span class="text-[0.85rem] text-muted">A partir de <strong class="block text-[1.1rem] text-ink font-heading">R$ 990/mês</strong></span>
+                        <a href="#contato" class="inline-flex items-center gap-1.5 font-heading font-bold text-sm text-brand transition hover:text-accent hover:translate-x-1" onclick="selectService('Marketing Digital')">
                             Contratar <i class="fa-solid fa-chevron-right"></i>
                         </a>
                     </div>
                 </div>
 
                 <!-- Card 4 -->
-                <div class="service-card" data-category="ai">
-                    <div class="card-badge highlight">Tendência</div>
-                    <div class="card-icon icon-cyan">
+                <div class="service-card group bg-card border border-line rounded-3xl px-[30px] py-9 relative transition-all duration-300 flex flex-col overflow-hidden backdrop-blur-md hover:-translate-y-2 hover:border-line-strong hover:shadow-[0_20px_40px_rgba(0,0,0,0.4),0_0_25px_rgba(99,102,241,0.35)] hover:bg-card-hover before:absolute before:top-0 before:left-0 before:w-full before:h-[3px] before:bg-[linear-gradient(135deg,#6366f1,#8b5cf6,#d946ef)] before:opacity-0 before:transition before:duration-300 hover:before:opacity-100" data-category="ai">
+                    <div class="absolute top-6 right-6 px-3 py-1 rounded-full text-xs font-bold uppercase bg-[rgba(6,182,212,0.15)] text-accent border border-[rgba(6,182,212,0.3)]">Tendência</div>
+                    <div class="w-[60px] h-[60px] rounded-[14px] flex items-center justify-center text-[1.6rem] mb-6 bg-[rgba(6,182,212,0.12)] text-accent">
                         <i class="fa-solid fa-brain"></i>
                     </div>
-                    <h3 class="card-title">Inteligência Artificial & Bots</h3>
-                    <p class="card-text">
+                    <h3 class="font-heading text-[1.4rem] font-bold mb-3">Inteligência Artificial &amp; Bots</h3>
+                    <p class="text-muted text-[0.95rem] mb-6 grow">
                         Implementação de agentes de IA, chatbots inteligentes para WhatsApp/Atendimento e automação de processos repetitivos.
                     </p>
-                    <ul class="card-features">
-                        <li><i class="fa-solid fa-check"></i> Agentes de Atendimento 24/7</li>
-                        <li><i class="fa-solid fa-check"></i> Automações via Make / n8n / APIs</li>
-                        <li><i class="fa-solid fa-check"></i> Integração com ChatGPT & Claude</li>
+                    <ul class="mb-7 flex flex-col gap-2.5 border-t border-white/5 pt-5">
+                        <li class="flex items-center gap-2.5 text-sm text-muted"><i class="fa-solid fa-check text-accent2 text-[0.8rem]"></i> Agentes de Atendimento 24/7</li>
+                        <li class="flex items-center gap-2.5 text-sm text-muted"><i class="fa-solid fa-check text-accent2 text-[0.8rem]"></i> Automações via Make / n8n / APIs</li>
+                        <li class="flex items-center gap-2.5 text-sm text-muted"><i class="fa-solid fa-check text-accent2 text-[0.8rem]"></i> Integração com ChatGPT &amp; Claude</li>
                     </ul>
-                    <div class="card-footer">
-                        <span class="price-tag">A partir de <strong>R$ 1.890</strong></span>
-                        <a href="#contato" class="card-btn" onclick="selectService('IA e Automação')">
+                    <div class="flex items-center justify-between pt-[18px] border-t border-line">
+                        <span class="text-[0.85rem] text-muted">A partir de <strong class="block text-[1.1rem] text-ink font-heading">R$ 1.890</strong></span>
+                        <a href="#contato" class="inline-flex items-center gap-1.5 font-heading font-bold text-sm text-brand transition hover:text-accent hover:translate-x-1" onclick="selectService('IA e Automação')">
                             Contratar <i class="fa-solid fa-chevron-right"></i>
                         </a>
                     </div>
                 </div>
 
                 <!-- Card 5 -->
-                <div class="service-card" data-category="marketing">
-                    <div class="card-icon icon-orange">
+                <div class="service-card group bg-card border border-line rounded-3xl px-[30px] py-9 relative transition-all duration-300 flex flex-col overflow-hidden backdrop-blur-md hover:-translate-y-2 hover:border-line-strong hover:shadow-[0_20px_40px_rgba(0,0,0,0.4),0_0_25px_rgba(99,102,241,0.35)] hover:bg-card-hover before:absolute before:top-0 before:left-0 before:w-full before:h-[3px] before:bg-[linear-gradient(135deg,#6366f1,#8b5cf6,#d946ef)] before:opacity-0 before:transition before:duration-300 hover:before:opacity-100" data-category="marketing">
+                    <div class="w-[60px] h-[60px] rounded-[14px] flex items-center justify-center text-[1.6rem] mb-6 bg-[rgba(245,158,11,0.12)] text-warn">
                         <i class="fa-solid fa-magnifying-glass-chart"></i>
                     </div>
-                    <h3 class="card-title">SEO & Posicionamento Google</h3>
-                    <p class="card-text">
+                    <h3 class="font-heading text-[1.4rem] font-bold mb-3">SEO &amp; Posicionamento Google</h3>
+                    <p class="text-muted text-[0.95rem] mb-6 grow">
                         Posicione seu site nas primeiras páginas do Google organicamente com auditoria SEO técnica, conteúdo e estratégia de autoridade.
                     </p>
-                    <ul class="card-features">
-                        <li><i class="fa-solid fa-check"></i> Otimização de Palavras-chave</li>
-                        <li><i class="fa-solid fa-check"></i> Velocidade & Core Web Vitals</li>
-                        <li><i class="fa-solid fa-check"></i> SEO Local para Negócios</li>
+                    <ul class="mb-7 flex flex-col gap-2.5 border-t border-white/5 pt-5">
+                        <li class="flex items-center gap-2.5 text-sm text-muted"><i class="fa-solid fa-check text-accent2 text-[0.8rem]"></i> Otimização de Palavras-chave</li>
+                        <li class="flex items-center gap-2.5 text-sm text-muted"><i class="fa-solid fa-check text-accent2 text-[0.8rem]"></i> Velocidade &amp; Core Web Vitals</li>
+                        <li class="flex items-center gap-2.5 text-sm text-muted"><i class="fa-solid fa-check text-accent2 text-[0.8rem]"></i> SEO Local para Negócios</li>
                     </ul>
-                    <div class="card-footer">
-                        <span class="price-tag">A partir de <strong>R$ 850/mês</strong></span>
-                        <a href="#contato" class="card-btn" onclick="selectService('SEO')">
+                    <div class="flex items-center justify-between pt-[18px] border-t border-line">
+                        <span class="text-[0.85rem] text-muted">A partir de <strong class="block text-[1.1rem] text-ink font-heading">R$ 850/mês</strong></span>
+                        <a href="#contato" class="inline-flex items-center gap-1.5 font-heading font-bold text-sm text-brand transition hover:text-accent hover:translate-x-1" onclick="selectService('SEO')">
                             Contratar <i class="fa-solid fa-chevron-right"></i>
                         </a>
                     </div>
                 </div>
 
                 <!-- Card 6 -->
-                <div class="service-card" data-category="dev">
-                    <div class="card-icon icon-rose">
+                <div class="service-card group bg-card border border-line rounded-3xl px-[30px] py-9 relative transition-all duration-300 flex flex-col overflow-hidden backdrop-blur-md hover:-translate-y-2 hover:border-line-strong hover:shadow-[0_20px_40px_rgba(0,0,0,0.4),0_0_25px_rgba(99,102,241,0.35)] hover:bg-card-hover before:absolute before:top-0 before:left-0 before:w-full before:h-[3px] before:bg-[linear-gradient(135deg,#6366f1,#8b5cf6,#d946ef)] before:opacity-0 before:transition before:duration-300 hover:before:opacity-100" data-category="dev">
+                    <div class="w-[60px] h-[60px] rounded-[14px] flex items-center justify-center text-[1.6rem] mb-6 bg-[rgba(244,63,94,0.12)] text-danger">
                         <i class="fa-solid fa-cloud-arrow-up"></i>
                     </div>
-                    <h3 class="card-title">Consultoria Cloud & Segurança</h3>
-                    <p class="card-text">
+                    <h3 class="font-heading text-[1.4rem] font-bold mb-3">Consultoria Cloud &amp; Segurança</h3>
+                    <p class="text-muted text-[0.95rem] mb-6 grow">
                         Migração de sistemas para a nuvem (AWS, Google Cloud), configuração de servidores resilientes e auditoria de segurança da informação.
                     </p>
-                    <ul class="card-features">
-                        <li><i class="fa-solid fa-check"></i> Arquitetura de Servidores Escaláveis</li>
-                        <li><i class="fa-solid fa-check"></i> Backup Automatizado & SSL</li>
-                        <li><i class="fa-solid fa-check"></i> Monitoramento de Vulnerabilidades</li>
+                    <ul class="mb-7 flex flex-col gap-2.5 border-t border-white/5 pt-5">
+                        <li class="flex items-center gap-2.5 text-sm text-muted"><i class="fa-solid fa-check text-accent2 text-[0.8rem]"></i> Arquitetura de Servidores Escaláveis</li>
+                        <li class="flex items-center gap-2.5 text-sm text-muted"><i class="fa-solid fa-check text-accent2 text-[0.8rem]"></i> Backup Automatizado &amp; SSL</li>
+                        <li class="flex items-center gap-2.5 text-sm text-muted"><i class="fa-solid fa-check text-accent2 text-[0.8rem]"></i> Monitoramento de Vulnerabilidades</li>
                     </ul>
-                    <div class="card-footer">
-                        <span class="price-tag">A partir de <strong>R$ 1.250</strong></span>
-                        <a href="#contato" class="card-btn" onclick="selectService('Consultoria Cloud')">
+                    <div class="flex items-center justify-between pt-[18px] border-t border-line">
+                        <span class="text-[0.85rem] text-muted">A partir de <strong class="block text-[1.1rem] text-ink font-heading">R$ 1.250</strong></span>
+                        <a href="#contato" class="inline-flex items-center gap-1.5 font-heading font-bold text-sm text-brand transition hover:text-accent hover:translate-x-1" onclick="selectService('Consultoria Cloud')">
                             Contratar <i class="fa-solid fa-chevron-right"></i>
                         </a>
                     </div>
@@ -300,46 +302,46 @@
     </section>
 
     <!-- Why Us / Differentials Section -->
-    <section class="section diferenciais-section" id="diferenciais">
-        <div class="container">
-            <div class="diferenciais-wrapper">
-                <div class="diferenciais-image">
-                    <img src="assets/images/about.jpg" alt="Diferenciais dos serviços Nexus Digital" class="about-img">
-                    <div class="floating-experience-badge">
-                        <span class="exp-number">8+</span>
-                        <span class="exp-text">Anos de Excelência em Tecnologia</span>
+    <section class="py-[100px] relative" id="diferenciais">
+        <div class="w-full max-w-[1240px] mx-auto px-6">
+            <div class="grid grid-cols-[1fr_1.1fr] gap-[60px] items-center max-[1024px]:grid-cols-1 max-[1024px]:gap-[50px]">
+                <div class="relative">
+                    <img src="assets/images/about.jpg" alt="Diferenciais dos serviços Nexus Digital" class="about-img w-full rounded-3xl border border-line shadow-[0_20px_25px_-5px_rgba(0,0,0,0.5),0_8px_10px_-6px_rgba(0,0,0,0.5)]">
+                    <div class="absolute -bottom-5 -right-5 bg-card-hover border border-line-strong rounded-[14px] px-6 py-5 flex items-center gap-4 shadow-[0_0_25px_rgba(99,102,241,0.35)] backdrop-blur-[16px]">
+                        <span class="font-heading text-[2.5rem] font-extrabold text-accent leading-none">8+</span>
+                        <span class="text-[0.85rem] font-semibold max-w-[120px]">Anos de Excelência em Tecnologia</span>
                     </div>
                 </div>
 
-                <div class="diferenciais-content">
-                    <span class="section-subtitle">Por Que Escolher Nossos Serviços</span>
-                    <h2 class="section-title">Engenharia, Inovação e Foco em <span class="gradient-text">Resultados Reais</span></h2>
-                    <p class="section-description">
+                <div>
+                    <span class="inline-block font-heading text-sm font-bold uppercase tracking-[1.5px] text-accent mb-3 bg-[rgba(6,182,212,0.1)] px-4 py-1.5 rounded-full border border-[rgba(6,182,212,0.2)]">Por Que Escolher Nossos Serviços</span>
+                    <h2 class="font-heading text-[2.5rem] font-extrabold leading-tight mb-4 max-[480px]:text-[1.9rem]">Engenharia, Inovação e Foco em <span class="bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] bg-clip-text text-transparent">Resultados Reais</span></h2>
+                    <p class="text-lg text-muted">
                         Não entregamos apenas código ou layouts bonitos; construímos soluções estratégicas alinhadas aos objetivos do seu negócio.
                     </p>
 
-                    <div class="feature-list">
-                        <div class="feature-item">
-                            <div class="feature-icon"><i class="fa-solid fa-rocket"></i></div>
-                            <div class="feature-info">
-                                <h4>Entrega Ágil & Pontual</h4>
-                                <p>Projetos desenvolvidos com metodologia ágil, acompanhamento quinzenal e prazos cumpridos rigorosamente.</p>
+                    <div class="flex flex-col gap-6 mt-8">
+                        <div class="flex gap-5 p-5 bg-white/[0.03] border border-line rounded-[14px] transition hover:bg-white/5 hover:border-[rgba(99,102,241,0.3)] hover:translate-x-1.5">
+                            <div class="w-[50px] h-[50px] min-w-[50px] rounded-lg bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] flex items-center justify-center text-[1.3rem] text-white"><i class="fa-solid fa-rocket"></i></div>
+                            <div>
+                                <h4 class="font-heading text-[1.15rem] font-bold mb-1.5">Entrega Ágil &amp; Pontual</h4>
+                                <p class="text-sm text-muted">Projetos desenvolvidos com metodologia ágil, acompanhamento quinzenal e prazos cumpridos rigorosamente.</p>
                             </div>
                         </div>
 
-                        <div class="feature-item">
-                            <div class="feature-icon"><i class="fa-solid fa-shield-heart"></i></div>
-                            <div class="feature-info">
-                                <h4>Garantia & Suporte Pós-Entrega</h4>
-                                <p>Oferecemos 90 dias de garantia completa contra falhas e suporte técnico contínuo para sua tranquilidade.</p>
+                        <div class="flex gap-5 p-5 bg-white/[0.03] border border-line rounded-[14px] transition hover:bg-white/5 hover:border-[rgba(99,102,241,0.3)] hover:translate-x-1.5">
+                            <div class="w-[50px] h-[50px] min-w-[50px] rounded-lg bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] flex items-center justify-center text-[1.3rem] text-white"><i class="fa-solid fa-shield-heart"></i></div>
+                            <div>
+                                <h4 class="font-heading text-[1.15rem] font-bold mb-1.5">Garantia &amp; Suporte Pós-Entrega</h4>
+                                <p class="text-sm text-muted">Oferecemos 90 dias de garantia completa contra falhas e suporte técnico contínuo para sua tranquilidade.</p>
                             </div>
                         </div>
 
-                        <div class="feature-item">
-                            <div class="feature-icon"><i class="fa-solid fa-gauge-high"></i></div>
-                            <div class="feature-info">
-                                <h4>Foco em Alta Performance</h4>
-                                <p>Desenvolvimento otimizado para carregamento ultra rápido e máxima taxa de conversão de visitantes em clientes.</p>
+                        <div class="flex gap-5 p-5 bg-white/[0.03] border border-line rounded-[14px] transition hover:bg-white/5 hover:border-[rgba(99,102,241,0.3)] hover:translate-x-1.5">
+                            <div class="w-[50px] h-[50px] min-w-[50px] rounded-lg bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] flex items-center justify-center text-[1.3rem] text-white"><i class="fa-solid fa-gauge-high"></i></div>
+                            <div>
+                                <h4 class="font-heading text-[1.15rem] font-bold mb-1.5">Foco em Alta Performance</h4>
+                                <p class="text-sm text-muted">Desenvolvimento otimizado para carregamento ultra rápido e máxima taxa de conversão de visitantes em clientes.</p>
                             </div>
                         </div>
                     </div>
@@ -349,201 +351,183 @@
     </section>
 
     <!-- Process Section -->
-    <section class="section processo-section" id="processo">
-        <div class="container">
-            <div class="section-header center">
-                <span class="section-subtitle">Metodologia Comprovada</span>
-                <h2 class="section-title">Como Funciona a <span class="gradient-text">Nossa Prestação de Serviços</span></h2>
-                <p class="section-description">
+    <section class="py-[100px] relative" id="processo">
+        <div class="w-full max-w-[1240px] mx-auto px-6">
+            <div class="mb-[60px] text-center max-w-[720px] mx-auto">
+                <span class="inline-block font-heading text-sm font-bold uppercase tracking-[1.5px] text-accent mb-3 bg-[rgba(6,182,212,0.1)] px-4 py-1.5 rounded-full border border-[rgba(6,182,212,0.2)]">Metodologia Comprovada</span>
+                <h2 class="font-heading text-[2.5rem] font-extrabold leading-tight mb-4 max-[480px]:text-[1.9rem]">Como Funciona a <span class="bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] bg-clip-text text-transparent">Nossa Prestação de Serviços</span></h2>
+                <p class="text-lg text-muted">
                     Um fluxo transparente em 4 etapas estruturadas para garantir o sucesso do seu projeto do início ao fim.
                 </p>
             </div>
 
-            <div class="process-steps-grid">
-                <div class="step-card">
-                    <div class="step-number">01</div>
-                    <div class="step-icon"><i class="fa-solid fa-comments"></i></div>
-                    <h3>Diagnóstico & Briefing</h3>
-                    <p>Reunião inicial para compreender suas metas, público-alvo, concorrentes e alinhar todos os requisitos do projeto.</p>
+            <div class="grid grid-cols-4 gap-6 mt-5 max-[1024px]:grid-cols-2 max-md:grid-cols-1">
+                <div class="bg-card border border-line rounded-3xl px-6 py-8 relative transition hover:-translate-y-1.5 hover:border-line-strong hover:shadow-[0_20px_25px_-5px_rgba(0,0,0,0.5)]">
+                    <div class="font-heading text-5xl font-extrabold text-white/[0.06] absolute top-4 right-6">01</div>
+                    <div class="w-[54px] h-[54px] rounded-[14px] bg-[rgba(6,182,212,0.12)] text-accent flex items-center justify-center text-[1.4rem] mb-6"><i class="fa-solid fa-comments"></i></div>
+                    <h3 class="font-heading text-xl font-bold mb-3">Diagnóstico &amp; Briefing</h3>
+                    <p class="text-sm text-muted">Reunião inicial para compreender suas metas, público-alvo, concorrentes e alinhar todos os requisitos do projeto.</p>
                 </div>
 
-                <div class="step-card">
-                    <div class="step-number">02</div>
-                    <div class="step-icon"><i class="fa-solid fa-compass-drafting"></i></div>
-                    <h3>Planejamento & Protótipo</h3>
-                    <p>Criação do mapa do projeto, wireframes, arquitetura de informação e prototipagem visual para aprovação.</p>
+                <div class="bg-card border border-line rounded-3xl px-6 py-8 relative transition hover:-translate-y-1.5 hover:border-line-strong hover:shadow-[0_20px_25px_-5px_rgba(0,0,0,0.5)]">
+                    <div class="font-heading text-5xl font-extrabold text-white/[0.06] absolute top-4 right-6">02</div>
+                    <div class="w-[54px] h-[54px] rounded-[14px] bg-[rgba(6,182,212,0.12)] text-accent flex items-center justify-center text-[1.4rem] mb-6"><i class="fa-solid fa-compass-drafting"></i></div>
+                    <h3 class="font-heading text-xl font-bold mb-3">Planejamento &amp; Protótipo</h3>
+                    <p class="text-sm text-muted">Criação do mapa do projeto, wireframes, arquitetura de informação e prototipagem visual para aprovação.</p>
                 </div>
 
-                <div class="step-card">
-                    <div class="step-number">03</div>
-                    <div class="step-icon"><i class="fa-solid fa-laptop-code"></i></div>
-                    <h3>Desenvolvimento & Testes</h3>
-                    <p>Construção técnica com código limpo, integrações de segurança, revisão de SEO e testes rigorosos em dispositivos.</p>
+                <div class="bg-card border border-line rounded-3xl px-6 py-8 relative transition hover:-translate-y-1.5 hover:border-line-strong hover:shadow-[0_20px_25px_-5px_rgba(0,0,0,0.5)]">
+                    <div class="font-heading text-5xl font-extrabold text-white/[0.06] absolute top-4 right-6">03</div>
+                    <div class="w-[54px] h-[54px] rounded-[14px] bg-[rgba(6,182,212,0.12)] text-accent flex items-center justify-center text-[1.4rem] mb-6"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3 class="font-heading text-xl font-bold mb-3">Desenvolvimento &amp; Testes</h3>
+                    <p class="text-sm text-muted">Construção técnica com código limpo, integrações de segurança, revisão de SEO e testes rigorosos em dispositivos.</p>
                 </div>
 
-                <div class="step-card">
-                    <div class="step-number">04</div>
-                    <div class="step-icon"><i class="fa-solid fa-flag-checkered"></i></div>
-                    <h3>Lançamento & Suporte</h3>
-                    <p>Publicação do projeto no ambiente final, treinamento da sua equipe e monitoramento contínuo dos resultados.</p>
+                <div class="bg-card border border-line rounded-3xl px-6 py-8 relative transition hover:-translate-y-1.5 hover:border-line-strong hover:shadow-[0_20px_25px_-5px_rgba(0,0,0,0.5)]">
+                    <div class="font-heading text-5xl font-extrabold text-white/[0.06] absolute top-4 right-6">04</div>
+                    <div class="w-[54px] h-[54px] rounded-[14px] bg-[rgba(6,182,212,0.12)] text-accent flex items-center justify-center text-[1.4rem] mb-6"><i class="fa-solid fa-flag-checkered"></i></div>
+                    <h3 class="font-heading text-xl font-bold mb-3">Lançamento &amp; Suporte</h3>
+                    <p class="text-sm text-muted">Publicação do projeto no ambiente final, treinamento da sua equipe e monitoramento contínuo dos resultados.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Pricing Section (Cards de Planos) -->
-    <section class="section planos-section" id="planos">
-        <div class="container">
-            <div class="section-header center">
-                <span class="section-subtitle">Investimento Transparente</span>
-                <h2 class="section-title">Planos Recomendados para <span class="gradient-text">Cada Fase</span></h2>
-                <p class="section-description">Escolha a opção que melhor se adapta às necessidades atuais do seu negócio.</p>
+    <section class="py-[100px] relative" id="planos">
+        <div class="w-full max-w-[1240px] mx-auto px-6">
+            <div class="mb-[60px] text-center max-w-[720px] mx-auto">
+                <span class="inline-block font-heading text-sm font-bold uppercase tracking-[1.5px] text-accent mb-3 bg-[rgba(6,182,212,0.1)] px-4 py-1.5 rounded-full border border-[rgba(6,182,212,0.2)]">Investimento Transparente</span>
+                <h2 class="font-heading text-[2.5rem] font-extrabold leading-tight mb-4 max-[480px]:text-[1.9rem]">Planos Recomendados para <span class="bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] bg-clip-text text-transparent">Cada Fase</span></h2>
+                <p class="text-lg text-muted">Escolha a opção que melhor se adapta às necessidades atuais do seu negócio.</p>
             </div>
 
-            <div class="pricing-grid">
+            <div class="grid grid-cols-3 gap-[30px] items-center max-[1024px]:grid-cols-1 max-[1024px]:max-w-[480px] max-[1024px]:mx-auto">
                 <!-- Pricing Card 1 -->
-                <div class="pricing-card">
-                    <div class="pricing-header">
-                        <span class="plan-name">Essencial</span>
-                        <p class="plan-desc">Ideal para profissionais liberais e pequenas empresas que precisam se posicionar rápido.</p>
-                        <div class="plan-price">
-                            <span class="currency">R$</span>
-                            <span class="amount">1.290</span>
-                            <span class="period">/único</span>
-                        </div>
+                <div class="bg-card border border-line rounded-3xl px-8 py-10 relative transition hover:border-brand">
+                    <span class="font-heading text-2xl font-bold block mb-2">Essencial</span>
+                    <p class="text-sm text-muted mb-6 min-h-[42px]">Ideal para profissionais liberais e pequenas empresas que precisam se posicionar rápido.</p>
+                    <div class="font-heading mb-[30px]">
+                        <span class="text-xl font-semibold align-top mr-1">R$</span>
+                        <span class="text-[2.8rem] font-extrabold leading-none">1.290</span>
+                        <span class="text-sm text-muted">/único</span>
                     </div>
-                    <ul class="pricing-features">
-                        <li><i class="fa-solid fa-check"></i> Landing Page Moderna & Responsiva</li>
-                        <li><i class="fa-solid fa-check"></i> Formes de Contato & WhatsApp</li>
-                        <li><i class="fa-solid fa-check"></i> Otimização Básica de SEO</li>
-                        <li><i class="fa-solid fa-check"></i> Hospedagem grátis por 3 meses</li>
-                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Sistema de Blog Integrado</li>
-                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Agente de IA para Atendimento</li>
+                    <ul class="flex flex-col gap-3.5 mb-9 border-t border-line pt-6">
+                        <li class="flex items-center gap-3 text-sm text-muted"><i class="fa-solid fa-check text-accent2"></i> Landing Page Moderna &amp; Responsiva</li>
+                        <li class="flex items-center gap-3 text-sm text-muted"><i class="fa-solid fa-check text-accent2"></i> Formes de Contato &amp; WhatsApp</li>
+                        <li class="flex items-center gap-3 text-sm text-muted"><i class="fa-solid fa-check text-accent2"></i> Otimização Básica de SEO</li>
+                        <li class="flex items-center gap-3 text-sm text-muted"><i class="fa-solid fa-check text-accent2"></i> Hospedagem grátis por 3 meses</li>
+                        <li class="flex items-center gap-3 text-sm text-muted opacity-40 line-through"><i class="fa-solid fa-xmark text-muted"></i> Sistema de Blog Integrado</li>
+                        <li class="flex items-center gap-3 text-sm text-muted opacity-40 line-through"><i class="fa-solid fa-xmark text-muted"></i> Agente de IA para Atendimento</li>
                     </ul>
-                    <a href="#contato" class="btn btn-outline btn-block" onclick="selectPlan('Plano Essencial')">Selecionar Plano</a>
+                    <a href="#contato" class="inline-flex items-center justify-center gap-2.5 w-full px-7 py-3.5 font-heading font-semibold text-base rounded-[14px] cursor-pointer transition-all duration-300 bg-transparent text-ink border border-line hover:border-brand hover:text-brand hover:bg-[rgba(99,102,241,0.1)]" onclick="selectPlan('Plano Essencial')">Selecionar Plano</a>
                 </div>
 
                 <!-- Pricing Card 2 (Featured) -->
-                <div class="pricing-card featured">
-                    <div class="featured-badge">Mais Popular</div>
-                    <div class="pricing-header">
-                        <span class="plan-name">Profissional / Business</span>
-                        <p class="plan-desc">Perfeito para empresas em expansão que buscam autoridade e captação ativa de leads.</p>
-                        <div class="plan-price">
-                            <span class="currency">R$</span>
-                            <span class="amount">2.790</span>
-                            <span class="period">/único</span>
-                        </div>
+                <div class="bg-[rgba(28,36,56,0.95)] border-2 border-brand rounded-3xl px-8 py-10 relative transition scale-105 max-[1024px]:scale-100 shadow-[0_0_25px_rgba(99,102,241,0.35),0_20px_25px_-5px_rgba(0,0,0,0.5)]">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] text-white px-[18px] py-1.5 rounded-full font-heading text-xs font-bold uppercase tracking-wider">Mais Popular</div>
+                    <span class="font-heading text-2xl font-bold block mb-2">Profissional / Business</span>
+                    <p class="text-sm text-muted mb-6 min-h-[42px]">Perfeito para empresas em expansão que buscam autoridade e captação ativa de leads.</p>
+                    <div class="font-heading mb-[30px]">
+                        <span class="text-xl font-semibold align-top mr-1">R$</span>
+                        <span class="text-[2.8rem] font-extrabold leading-none">2.790</span>
+                        <span class="text-sm text-muted">/único</span>
                     </div>
-                    <ul class="pricing-features">
-                        <li><i class="fa-solid fa-check"></i> Site Completo até 6 Páginas ou App Web</li>
-                        <li><i class="fa-solid fa-check"></i> Design UI/UX Personalizado no Figma</li>
-                        <li><i class="fa-solid fa-check"></i> SEO Avançado & Velocidade Otimizada</li>
-                        <li><i class="fa-solid fa-check"></i> Integração com CRM & Automações</li>
-                        <li><i class="fa-solid fa-check"></i> Chatbot / WhatsApp Automático</li>
-                        <li><i class="fa-solid fa-check"></i> 60 Dias de Suporte VIP</li>
+                    <ul class="flex flex-col gap-3.5 mb-9 border-t border-line pt-6">
+                        <li class="flex items-center gap-3 text-sm text-muted"><i class="fa-solid fa-check text-accent2"></i> Site Completo até 6 Páginas ou App Web</li>
+                        <li class="flex items-center gap-3 text-sm text-muted"><i class="fa-solid fa-check text-accent2"></i> Design UI/UX Personalizado no Figma</li>
+                        <li class="flex items-center gap-3 text-sm text-muted"><i class="fa-solid fa-check text-accent2"></i> SEO Avançado &amp; Velocidade Otimizada</li>
+                        <li class="flex items-center gap-3 text-sm text-muted"><i class="fa-solid fa-check text-accent2"></i> Integração com CRM &amp; Automações</li>
+                        <li class="flex items-center gap-3 text-sm text-muted"><i class="fa-solid fa-check text-accent2"></i> Chatbot / WhatsApp Automático</li>
+                        <li class="flex items-center gap-3 text-sm text-muted"><i class="fa-solid fa-check text-accent2"></i> 60 Dias de Suporte VIP</li>
                     </ul>
-                    <a href="#contato" class="btn btn-primary btn-block" onclick="selectPlan('Plano Profissional')">Contratar Agora</a>
+                    <a href="#contato" class="inline-flex items-center justify-center gap-2.5 w-full px-7 py-3.5 font-heading font-semibold text-base rounded-[14px] cursor-pointer transition-all duration-300 bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] text-white shadow-[0_0_25px_rgba(99,102,241,0.35)] hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(99,102,241,0.5)]" onclick="selectPlan('Plano Profissional')">Contratar Agora</a>
                 </div>
 
                 <!-- Pricing Card 3 -->
-                <div class="pricing-card">
-                    <div class="pricing-header">
-                        <span class="plan-name">Enterprise / Custom</span>
-                        <p class="plan-desc">Soluções robustas, e-commerce avançado ou plataformas de tecnologia sob medida.</p>
-                        <div class="plan-price">
-                            <span class="currency">Sob Consulta</span>
-                        </div>
+                <div class="bg-card border border-line rounded-3xl px-8 py-10 relative transition hover:border-brand">
+                    <span class="font-heading text-2xl font-bold block mb-2">Enterprise / Custom</span>
+                    <p class="text-sm text-muted mb-6 min-h-[42px]">Soluções robustas, e-commerce avançado ou plataformas de tecnologia sob medida.</p>
+                    <div class="font-heading mb-[30px]">
+                        <span class="text-xl font-semibold align-top mr-1">Sob Consulta</span>
                     </div>
-                    <ul class="pricing-features">
-                        <li><i class="fa-solid fa-check"></i> Arquitetura Personalizada e Escalável</li>
-                        <li><i class="fa-solid fa-check"></i> Integrações com APIs Proprietárias</li>
-                        <li><i class="fa-solid fa-check"></i> Treinamento de Modelos de IA Dedicados</li>
-                        <li><i class="fa-solid fa-check"></i> SLA de Atendimento em até 2 Horas</li>
-                        <li><i class="fa-solid fa-check"></i> Gerente de Conta Dedicado</li>
-                        <li><i class="fa-solid fa-check"></i> Suporte Técnico 24/7</li>
+                    <ul class="flex flex-col gap-3.5 mb-9 border-t border-line pt-6">
+                        <li class="flex items-center gap-3 text-sm text-muted"><i class="fa-solid fa-check text-accent2"></i> Arquitetura Personalizada e Escalável</li>
+                        <li class="flex items-center gap-3 text-sm text-muted"><i class="fa-solid fa-check text-accent2"></i> Integrações com APIs Proprietárias</li>
+                        <li class="flex items-center gap-3 text-sm text-muted"><i class="fa-solid fa-check text-accent2"></i> Treinamento de Modelos de IA Dedicados</li>
+                        <li class="flex items-center gap-3 text-sm text-muted"><i class="fa-solid fa-check text-accent2"></i> SLA de Atendimento em até 2 Horas</li>
+                        <li class="flex items-center gap-3 text-sm text-muted"><i class="fa-solid fa-check text-accent2"></i> Gerente de Conta Dedicado</li>
+                        <li class="flex items-center gap-3 text-sm text-muted"><i class="fa-solid fa-check text-accent2"></i> Suporte Técnico 24/7</li>
                     </ul>
-                    <a href="#contato" class="btn btn-outline btn-block" onclick="selectPlan('Plano Enterprise')">Falar com Consultor</a>
+                    <a href="#contato" class="inline-flex items-center justify-center gap-2.5 w-full px-7 py-3.5 font-heading font-semibold text-base rounded-[14px] cursor-pointer transition-all duration-300 bg-transparent text-ink border border-line hover:border-brand hover:text-brand hover:bg-[rgba(99,102,241,0.1)]" onclick="selectPlan('Plano Enterprise')">Falar com Consultor</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Testimonials Section (Cards de Depoimentos) -->
-    <section class="section depoimentos-section" id="depoimentos">
-        <div class="container">
-            <div class="section-header center">
-                <span class="section-subtitle">Histórias de Sucesso</span>
-                <h2 class="section-title">O Que Dizem Nossos <span class="gradient-text">Clientes</span></h2>
-                <p class="section-description">Confira o depoimento de quem já transformou a operação da sua empresa conosco.</p>
+    <section class="py-[100px] relative" id="depoimentos">
+        <div class="w-full max-w-[1240px] mx-auto px-6">
+            <div class="mb-[60px] text-center max-w-[720px] mx-auto">
+                <span class="inline-block font-heading text-sm font-bold uppercase tracking-[1.5px] text-accent mb-3 bg-[rgba(6,182,212,0.1)] px-4 py-1.5 rounded-full border border-[rgba(6,182,212,0.2)]">Histórias de Sucesso</span>
+                <h2 class="font-heading text-[2.5rem] font-extrabold leading-tight mb-4 max-[480px]:text-[1.9rem]">O Que Dizem Nossos <span class="bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] bg-clip-text text-transparent">Clientes</span></h2>
+                <p class="text-lg text-muted">Confira o depoimento de quem já transformou a operação da sua empresa conosco.</p>
             </div>
 
-            <div class="testimonials-grid">
+            <div class="grid grid-cols-3 gap-[30px] max-[1024px]:grid-cols-1">
                 <!-- Testimonial 1 -->
-                <div class="testimonial-card">
-                    <div class="stars">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
+                <div class="bg-card border border-line rounded-3xl p-8 flex flex-col justify-between transition hover:border-line-strong hover:-translate-y-1">
+                    <div class="text-warn mb-4 text-sm flex gap-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                     </div>
-                    <p class="quote-text">
+                    <p class="text-[0.98rem] text-muted italic mb-6 leading-[1.7]">
                         "A Nexus reformulou todo nosso site institucional e implementou um agente de atendimento no WhatsApp. Nossas conversões aumentaram em mais de 180% em 2 meses!"
                     </p>
-                    <div class="client-profile">
-                        <div class="client-avatar">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-full bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] flex items-center justify-center font-heading font-bold text-[1.1rem] text-white">
                             <span>RC</span>
                         </div>
-                        <div class="client-info">
-                            <h4 class="client-name">Ricardo Carvalho</h4>
-                            <span class="client-role">CEO, Finovax Soluções</span>
+                        <div>
+                            <h4 class="font-heading text-base font-bold">Ricardo Carvalho</h4>
+                            <span class="text-xs text-muted">CEO, Finovax Soluções</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Testimonial 2 -->
-                <div class="testimonial-card">
-                    <div class="stars">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
+                <div class="bg-card border border-line rounded-3xl p-8 flex flex-col justify-between transition hover:border-line-strong hover:-translate-y-1">
+                    <div class="text-warn mb-4 text-sm flex gap-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                     </div>
-                    <p class="quote-text">
+                    <p class="text-[0.98rem] text-muted italic mb-6 leading-[1.7]">
                         "Profissionalismo impecável! O prazo de entrega do nosso aplicativo web foi respeitado no dia exato e a qualidade do código superou todas as expectativas da nossa equipe."
                     </p>
-                    <div class="client-profile">
-                        <div class="client-avatar avatar-purple">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-full bg-[linear-gradient(135deg,#06b6d4,#3b82f6)] flex items-center justify-center font-heading font-bold text-[1.1rem] text-white">
                             <span>MS</span>
                         </div>
-                        <div class="client-info">
-                            <h4 class="client-name">Mariana Silva</h4>
-                            <span class="client-role">Diretora de Marketing, HealthTech</span>
+                        <div>
+                            <h4 class="font-heading text-base font-bold">Mariana Silva</h4>
+                            <span class="text-xs text-muted">Diretora de Marketing, HealthTech</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Testimonial 3 -->
-                <div class="testimonial-card">
-                    <div class="stars">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
+                <div class="bg-card border border-line rounded-3xl p-8 flex flex-col justify-between transition hover:border-line-strong hover:-translate-y-1">
+                    <div class="text-warn mb-4 text-sm flex gap-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                     </div>
-                    <p class="quote-text">
+                    <p class="text-[0.98rem] text-muted italic mb-6 leading-[1.7]">
                         "As campanhas de tráfego pago aliadas com a nova landing page nos trouxeram clientes altamente qualificados diariamente. O retorno sobre o investimento foi rápido."
                     </p>
-                    <div class="client-profile">
-                        <div class="client-avatar avatar-emerald">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-full bg-[linear-gradient(135deg,#10b981,#06b6d4)] flex items-center justify-center font-heading font-bold text-[1.1rem] text-white">
                             <span>FA</span>
                         </div>
-                        <div class="client-info">
-                            <h4 class="client-name">Felipe Almeida</h4>
-                            <span class="client-role">Fundador, LogiMove</span>
+                        <div>
+                            <h4 class="font-heading text-base font-bold">Felipe Almeida</h4>
+                            <span class="text-xs text-muted">Fundador, LogiMove</span>
                         </div>
                     </div>
                 </div>
@@ -552,82 +536,82 @@
     </section>
 
     <!-- Contact & Budget Request Section -->
-    <section class="section contato-section" id="contato">
-        <div class="container">
-            <div class="contato-wrapper">
-                <div class="contato-info">
-                    <span class="section-subtitle">Vamos Conversar</span>
-                    <h2 class="section-title">Pronto para Elevar Seus <span class="gradient-text">Serviços ao Próximo Nível?</span></h2>
-                    <p class="section-description">
+    <section class="py-[100px] relative" id="contato">
+        <div class="w-full max-w-[1240px] mx-auto px-6">
+            <div class="grid grid-cols-2 gap-[60px] items-center max-[1024px]:grid-cols-1 max-[1024px]:gap-[50px]">
+                <div>
+                    <span class="inline-block font-heading text-sm font-bold uppercase tracking-[1.5px] text-accent mb-3 bg-[rgba(6,182,212,0.1)] px-4 py-1.5 rounded-full border border-[rgba(6,182,212,0.2)]">Vamos Conversar</span>
+                    <h2 class="font-heading text-[2.5rem] font-extrabold leading-tight mb-4 max-[480px]:text-[1.9rem]">Pronto para Elevar Seus <span class="bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] bg-clip-text text-transparent">Serviços ao Próximo Nível?</span></h2>
+                    <p class="text-lg text-muted">
                         Preencha o formulário para receber uma proposta personalizada ou agende uma reunião rápida com nossos especialistas.
                     </p>
 
-                    <div class="contact-details">
-                        <div class="contact-card-item">
-                            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <div class="flex flex-col gap-5 mt-9">
+                        <div class="flex items-center gap-4 px-5 py-4 bg-card border border-line rounded-[14px]">
+                            <div class="w-[46px] h-[46px] rounded-lg bg-[rgba(99,102,241,0.15)] text-brand flex items-center justify-center text-xl"><i class="fa-solid fa-envelope"></i></div>
                             <div>
-                                <h5>E-mail Direto</h5>
-                                <p>contato@nexusdigital.com.br</p>
+                                <h5 class="font-heading text-[0.95rem] font-bold">E-mail Direto</h5>
+                                <p class="text-[0.85rem] text-muted">contato@nexusdigital.com.br</p>
                             </div>
                         </div>
 
-                        <div class="contact-card-item">
-                            <div class="contact-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                        <div class="flex items-center gap-4 px-5 py-4 bg-card border border-line rounded-[14px]">
+                            <div class="w-[46px] h-[46px] rounded-lg bg-[rgba(99,102,241,0.15)] text-brand flex items-center justify-center text-xl"><i class="fa-brands fa-whatsapp"></i></div>
                             <div>
-                                <h5>WhatsApp Comercial</h5>
-                                <p>+55 (11) 99876-5432</p>
+                                <h5 class="font-heading text-[0.95rem] font-bold">WhatsApp Comercial</h5>
+                                <p class="text-[0.85rem] text-muted">+55 (11) 99876-5432</p>
                             </div>
                         </div>
 
-                        <div class="contact-card-item">
-                            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div class="flex items-center gap-4 px-5 py-4 bg-card border border-line rounded-[14px]">
+                            <div class="w-[46px] h-[46px] rounded-lg bg-[rgba(99,102,241,0.15)] text-brand flex items-center justify-center text-xl"><i class="fa-solid fa-location-dot"></i></div>
                             <div>
-                                <h5>Escritório</h5>
-                                <p>Av. Paulista, 1000 - São Paulo, SP</p>
+                                <h5 class="font-heading text-[0.95rem] font-bold">Escritório</h5>
+                                <p class="text-[0.85rem] text-muted">Av. Paulista, 1000 - São Paulo, SP</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="contato-form-container">
-                    <form class="contato-form" id="contatoForm">
-                        <h3 class="form-title">Solicite um Orçamento</h3>
-                        
-                        <div class="form-group">
-                            <label for="nome">Nome Completo *</label>
-                            <input type="text" id="nome" required placeholder="Digite seu nome">
+                <div class="bg-card border border-line rounded-3xl p-10 backdrop-blur-[20px] shadow-[0_20px_25px_-5px_rgba(0,0,0,0.5)]">
+                    <form id="contatoForm">
+                        <h3 class="font-heading text-[1.6rem] font-bold mb-6">Solicite um Orçamento</h3>
+
+                        <div class="mb-5">
+                            <label for="nome" class="block text-sm font-semibold mb-2 text-muted">Nome Completo *</label>
+                            <input type="text" id="nome" required placeholder="Digite seu nome" class="w-full px-4 py-3.5 bg-[rgba(11,15,25,0.6)] border border-line rounded-lg text-ink font-body text-[0.95rem] transition focus:outline-none focus:border-brand focus:shadow-[0_0_0_3px_rgba(99,102,241,0.2)]">
                         </div>
 
-                        <div class="form-group">
-                            <label for="email">E-mail Profissional *</label>
-                            <input type="email" id="email" required placeholder="seu@email.com">
+                        <div class="mb-5">
+                            <label for="email" class="block text-sm font-semibold mb-2 text-muted">E-mail Profissional *</label>
+                            <input type="email" id="email" required placeholder="seu@email.com" class="w-full px-4 py-3.5 bg-[rgba(11,15,25,0.6)] border border-line rounded-lg text-ink font-body text-[0.95rem] transition focus:outline-none focus:border-brand focus:shadow-[0_0_0_3px_rgba(99,102,241,0.2)]">
                         </div>
 
-                        <div class="form-group">
-                            <label for="telefone">Telefone / WhatsApp *</label>
-                            <input type="tel" id="telefone" required placeholder="(11) 90000-0000">
+                        <div class="mb-5">
+                            <label for="telefone" class="block text-sm font-semibold mb-2 text-muted">Telefone / WhatsApp *</label>
+                            <input type="tel" id="telefone" required placeholder="(11) 90000-0000" class="w-full px-4 py-3.5 bg-[rgba(11,15,25,0.6)] border border-line rounded-lg text-ink font-body text-[0.95rem] transition focus:outline-none focus:border-brand focus:shadow-[0_0_0_3px_rgba(99,102,241,0.2)]">
                         </div>
 
-                        <div class="form-group">
-                            <label for="servico">Serviço de Interesse *</label>
-                            <select id="servico" required>
+                        <div class="mb-5">
+                            <label for="servico" class="block text-sm font-semibold mb-2 text-muted">Serviço de Interesse *</label>
+                            <select id="servico" required class="w-full px-4 py-3.5 bg-[rgba(11,15,25,0.6)] border border-line rounded-lg text-ink font-body text-[0.95rem] transition focus:outline-none focus:border-brand focus:shadow-[0_0_0_3px_rgba(99,102,241,0.2)]">
                                 <option value="" disabled selected>Selecione um serviço...</option>
-                                <option value="Desenvolvimento Web">Desenvolvimento Web & Apps</option>
-                                <option value="Design UI/UX">Design UI/UX & Identity</option>
-                                <option value="Marketing Digital">Marketing Digital & Tráfego</option>
-                                <option value="IA e Automação">Inteligência Artificial & Bots</option>
-                                <option value="SEO">SEO & Posicionamento Google</option>
-                                <option value="Consultoria Cloud">Consultoria Cloud & Segurança</option>
+                                <option value="Desenvolvimento Web">Desenvolvimento Web &amp; Apps</option>
+                                <option value="Design UI/UX">Design UI/UX &amp; Identity</option>
+                                <option value="Marketing Digital">Marketing Digital &amp; Tráfego</option>
+                                <option value="IA e Automação">Inteligência Artificial &amp; Bots</option>
+                                <option value="SEO">SEO &amp; Posicionamento Google</option>
+                                <option value="Consultoria Cloud">Consultoria Cloud &amp; Segurança</option>
                                 <option value="Outro">Outra Demanda Especial</option>
                             </select>
                         </div>
 
-                        <div class="form-group">
-                            <label for="mensagem">Detalhes do Projeto *</label>
-                            <textarea id="mensagem" rows="4" required placeholder="Descreva brevemente seus objetivos, prazos ou necessidades..."></textarea>
+                        <div class="mb-5">
+                            <label for="mensagem" class="block text-sm font-semibold mb-2 text-muted">Detalhes do Projeto *</label>
+                            <textarea id="mensagem" rows="4" required placeholder="Descreva brevemente seus objetivos, prazos ou necessidades..." class="w-full px-4 py-3.5 bg-[rgba(11,15,25,0.6)] border border-line rounded-lg text-ink font-body text-[0.95rem] transition focus:outline-none focus:border-brand focus:shadow-[0_0_0_3px_rgba(99,102,241,0.2)]"></textarea>
                         </div>
 
-                        <button type="submit" class="btn btn-primary btn-block btn-lg">
+                        <button type="submit" class="inline-flex items-center justify-center gap-2.5 w-full px-[34px] py-4 font-heading font-semibold text-[1.05rem] rounded-[14px] cursor-pointer transition-all duration-300 bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] text-white shadow-[0_0_25px_rgba(99,102,241,0.35)] hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(99,102,241,0.5)]">
                             <span>Enviar Solicitação</span>
                             <i class="fa-solid fa-paper-plane"></i>
                         </button>
@@ -638,72 +622,72 @@
     </section>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <a href="#" class="logo">
-                        <div class="logo-icon"><i class="fa-solid fa-cube"></i></div>
-                        <span>Nexus<strong>Digital</strong></span>
+    <footer class="bg-[#070911] border-t border-line pt-20 pb-10">
+        <div class="w-full max-w-[1240px] mx-auto px-6">
+            <div class="grid grid-cols-[1.2fr_2fr] gap-[60px] mb-[60px] max-[1024px]:grid-cols-1 max-[1024px]:gap-10">
+                <div>
+                    <a href="#" class="flex items-center gap-2.5 font-heading text-[1.35rem] font-bold text-white shrink-0">
+                        <div class="w-[38px] h-[38px] rounded-[10px] bg-[linear-gradient(135deg,#7c3aed,#a855f7)] flex items-center justify-center text-[1.1rem] text-white shadow-[0_0_20px_rgba(124,58,237,0.4)]"><i class="fa-solid fa-cube"></i></div>
+                        <span>Nexus<strong class="text-accent">Digital</strong></span>
                     </a>
-                    <p class="footer-text">
+                    <p class="text-muted text-sm my-4 max-w-[320px]">
                         Sua parceira estratégica em divulgação, desenvolvimento e transformação digital de serviços.
                     </p>
-                    <div class="social-links">
-                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <div class="flex gap-3">
+                        <a href="#" aria-label="Instagram" class="w-[38px] h-[38px] rounded-full bg-white/5 border border-line flex items-center justify-center text-muted hover:bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] hover:text-white hover:border-transparent"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn" class="w-[38px] h-[38px] rounded-full bg-white/5 border border-line flex items-center justify-center text-muted hover:bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] hover:text-white hover:border-transparent"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="GitHub" class="w-[38px] h-[38px] rounded-full bg-white/5 border border-line flex items-center justify-center text-muted hover:bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] hover:text-white hover:border-transparent"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" aria-label="YouTube" class="w-[38px] h-[38px] rounded-full bg-white/5 border border-line flex items-center justify-center text-muted hover:bg-[linear-gradient(135deg,#6366f1,#8b5cf6_50%,#d946ef)] hover:text-white hover:border-transparent"><i class="fa-brands fa-youtube"></i></a>
                     </div>
                 </div>
 
-                <div class="footer-links-group">
-                    <div class="footer-col">
-                        <h4>Serviços</h4>
-                        <ul>
-                            <li><a href="#servicos">Desenvolvimento Web</a></li>
-                            <li><a href="#servicos">Design UI/UX</a></li>
-                            <li><a href="#servicos">Marketing & SEO</a></li>
-                            <li><a href="#servicos">Agentes de IA</a></li>
+                <div class="grid grid-cols-3 gap-[30px] max-md:grid-cols-1">
+                    <div>
+                        <h4 class="font-heading text-[1.1rem] font-bold mb-5">Serviços</h4>
+                        <ul class="flex flex-col gap-3">
+                            <li><a href="#servicos" class="text-muted text-sm hover:text-accent">Desenvolvimento Web</a></li>
+                            <li><a href="#servicos" class="text-muted text-sm hover:text-accent">Design UI/UX</a></li>
+                            <li><a href="#servicos" class="text-muted text-sm hover:text-accent">Marketing &amp; SEO</a></li>
+                            <li><a href="#servicos" class="text-muted text-sm hover:text-accent">Agentes de IA</a></li>
                         </ul>
                     </div>
 
-                    <div class="footer-col">
-                        <h4>Navegação</h4>
-                        <ul>
-                            <li><a href="#home">Início</a></li>
-                            <li><a href="#diferenciais">Diferenciais</a></li>
-                            <li><a href="#processo">Como Funciona</a></li>
-                            <li><a href="#planos">Planos</a></li>
-                            <li><a href="#depoimentos">Depoimentos</a></li>
+                    <div>
+                        <h4 class="font-heading text-[1.1rem] font-bold mb-5">Navegação</h4>
+                        <ul class="flex flex-col gap-3">
+                            <li><a href="#home" class="text-muted text-sm hover:text-accent">Início</a></li>
+                            <li><a href="#diferenciais" class="text-muted text-sm hover:text-accent">Diferenciais</a></li>
+                            <li><a href="#processo" class="text-muted text-sm hover:text-accent">Como Funciona</a></li>
+                            <li><a href="#planos" class="text-muted text-sm hover:text-accent">Planos</a></li>
+                            <li><a href="#depoimentos" class="text-muted text-sm hover:text-accent">Depoimentos</a></li>
                         </ul>
                     </div>
 
-                    <div class="footer-col">
-                        <h4>Newsletter</h4>
-                        <p class="footer-text">Receba novidades e estratégias no seu e-mail.</p>
-                        <form class="newsletter-form" id="newsletterForm">
-                            <input type="email" placeholder="Seu e-mail..." required>
-                            <button type="submit" aria-label="Assinar"><i class="fa-solid fa-arrow-right"></i></button>
+                    <div>
+                        <h4 class="font-heading text-[1.1rem] font-bold mb-5">Newsletter</h4>
+                        <p class="text-muted text-sm my-4 max-w-[320px]">Receba novidades e estratégias no seu e-mail.</p>
+                        <form class="flex gap-2" id="newsletterForm">
+                            <input type="email" placeholder="Seu e-mail..." required class="flex-1 px-3.5 py-2.5 rounded-lg bg-white/5 border border-line text-white text-sm">
+                            <button type="submit" aria-label="Assinar" class="px-4 py-2.5 rounded-lg bg-brand text-white border-none cursor-pointer"><i class="fa-solid fa-arrow-right"></i></button>
                         </form>
                     </div>
                 </div>
             </div>
 
-            <div class="footer-bottom">
-                <p>&copy; 2026 Nexus Digital. Todos os direitos reservados. Projeto criado com HTML & CSS.</p>
-                <div class="footer-bottom-links">
-                    <a href="#">Termos de Uso</a>
-                    <a href="#">Política de Privacidade</a>
+            <div class="flex justify-between items-center pt-[30px] border-t border-white/5 text-sm text-muted max-md:flex-col max-md:gap-4 max-md:text-center">
+                <p>&copy; 2026 Nexus Digital. Todos os direitos reservados. Projeto criado com HTML &amp; CSS.</p>
+                <div class="flex gap-5">
+                    <a href="#" class="hover:text-ink">Termos de Uso</a>
+                    <a href="#" class="hover:text-ink">Política de Privacidade</a>
                 </div>
             </div>
         </div>
     </footer>
 
     <!-- Notification Toast -->
-    <div class="toast" id="toast">
-        <i class="fa-solid fa-circle-check toast-icon"></i>
-        <div class="toast-message" id="toastMessage">Mensagem enviada com sucesso!</div>
+    <div class="toast fixed bottom-[30px] right-[30px] bg-[rgba(18,24,38,0.95)] border border-accent2 rounded-[14px] px-6 py-4 flex items-center gap-3 shadow-[0_10px_30px_rgba(0,0,0,0.5)] z-[2000] translate-y-[120px] opacity-0 transition-all duration-300" id="toast">
+        <i class="fa-solid fa-circle-check text-accent2 text-[1.3rem]"></i>
+        <div id="toastMessage">Mensagem enviada com sucesso!</div>
     </div>
 
     <!-- Script JavaScript -->
