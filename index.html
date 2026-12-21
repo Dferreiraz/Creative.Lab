@@ -2,81 +2,105 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Creative.Lab | Davi Ferreira</title>
-    <link rel="stylesheet" href="./css/global.css">
-    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./dist/output.css">
 </head>
-<body>
+<body class="project-root bg-bg text-ink font-body text-base leading-relaxed min-h-screen flex flex-col antialiased bg-ambient-root">
 
-    <header class="header">
-        <div class="container">
-            <div class="logo">
-                <div class="logo-icon">AI</div>
-                <h1>Creative.Lab</h1>
+    <header class="text-center pt-20 pb-14 border-b border-line relative overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:bg-[linear-gradient(90deg,#10b981,#f97316,#06b6d4,#8b5cf6)]">
+        <div class="w-full max-w-[1200px] mx-auto px-6">
+            <div class="flex items-center justify-center gap-3 mb-6">
+                <div class="w-12 h-12 rounded-xl bg-[linear-gradient(135deg,#8b5cf6,#10b981)] flex items-center justify-center text-2xl font-bold text-white">AI</div>
+                <h1 class="text-5xl font-extrabold tracking-[-0.05em] bg-[linear-gradient(135deg,#fff_0%,#94a3b8_100%)] bg-clip-text text-transparent">Creative.Lab</h1>
             </div>
-            <p class="subtitle">
+            <p class="text-muted text-lg max-w-[650px] mx-auto mb-10">
                 Laboratório de projetos criativos e experimentais desenvolvidos com o apoio de 
                 Inteligência Artificial Generativa. Inovação, dados e interatividade durante o curso de inteligências artificiais generativas com Google Antigravity no SENAI Suiço-brasileira.
             </p>
-            <div class="tech-stack">
-                <span class="tech-badge"> HTML5 Canvas</span>
-                <span class="tech-badge"> Data Visualization</span>
-                <span class="tech-badge"> Generative AI</span>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <span class="bg-bg-2 border border-line px-[1.2rem] py-[0.6rem] rounded-full text-sm font-semibold text-ink flex items-center gap-2"> HTML5 Canvas</span>
+                <span class="bg-bg-2 border border-line px-[1.2rem] py-[0.6rem] rounded-full text-sm font-semibold text-ink flex items-center gap-2"> Data Visualization</span>
+                <span class="bg-bg-2 border border-line px-[1.2rem] py-[0.6rem] rounded-full text-sm font-semibold text-ink flex items-center gap-2"> Generative AI</span>
             </div>
         </div>
     </header>
 
-    <main class="container">
-        <h2 class="section-title">Projetos do Laboratório</h2>
+    <main class="flex-1 py-16 w-full max-w-[1200px] mx-auto px-6">
+        <h2 class="text-[1.75rem] font-bold mb-10 pb-3 border-b-2 border-line inline-block">Projetos do Laboratório</h2>
         
-        <div class="projects-grid">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <!-- School Escape Game (Destaque) -->
-            <article class="project-card theme-game">
-                <div class="card-header">
-                    <div class="card-title-group">
-                        <div class="card-icon">🎮</div>
-                        <h3>School Escape Game</h3>
+            <article class="theme-game bg-card border border-line rounded-[14px] p-8 transition duration-300 flex flex-col relative overflow-hidden min-h-[260px] animate-fade-in-up [animation-delay:0.1s] hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-10px_var(--card-glow)] hover:border-[var(--card-accent)] before:absolute before:top-0 before:left-0 before:w-full before:h-1 before:bg-[var(--card-accent)]">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-[var(--card-accent)] flex items-center justify-center text-2xl text-bg font-bold">🎮</div>
+                        <h3 class="text-2xl font-bold">School Escape Game</h3>
                     </div>
-                    <span class="featured-badge">Destaque</span>
+                    <span class="bg-[var(--card-accent)] text-bg text-[0.7rem] font-extrabold uppercase px-[0.6rem] py-[0.3rem] rounded tracking-wide">Destaque</span>
                 </div>
-                <p>Jogo 2D interativo desenvolvido com HTML5 Canvas. O jogador precisa coletar chaves, 
+                <p class="text-muted text-[0.95rem] mb-8 flex-1">Jogo 2D interativo desenvolvido com HTML5 Canvas. O jogador precisa coletar chaves, 
                    evitar inimigos e gerenciar recursos em tempo real.</p>
-                <a href="./school-escape-game/index.html" class="btn-primary">Jogar Agora →</a>
+                <a href="./school-escape-game/index.html" class="inline-flex items-center justify-center gap-2 bg-[var(--card-accent)] text-bg font-semibold px-6 py-3.5 rounded-md transition hover:brightness-110 hover:-translate-y-px text-sm">Jogar Agora →</a>
             </article>
 
             <!-- Reddit Insights -->
-            <article class="project-card theme-reddit">
-                <div class="card-header">
-                    <div class="card-title-group">
-                        <div class="card-icon">📊</div>
-                        <h3>Reddit Insights</h3>
+            <article class="theme-reddit bg-card border border-line rounded-[14px] p-8 transition duration-300 flex flex-col relative overflow-hidden min-h-[260px] animate-fade-in-up [animation-delay:0.2s] hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-10px_var(--card-glow)] hover:border-[var(--card-accent)] before:absolute before:top-0 before:left-0 before:w-full before:h-1 before:bg-[var(--card-accent)]">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-[var(--card-accent)] flex items-center justify-center text-2xl text-bg font-bold">📊</div>
+                        <h3 class="text-2xl font-bold">Reddit Insights</h3>
                     </div>
                 </div>
-                <p>Dashboard de visualização de dados utilizando métricas e rankings de comunidades 
+                <p class="text-muted text-[0.95rem] mb-8 flex-1">Dashboard de visualização de dados utilizando métricas e rankings de comunidades 
                    de tecnologia e IA do Reddit.</p>
-                <a href="./reddit-insights/index.html" class="btn-primary">Acessar Dashboard →</a>
+                <a href="./reddit-insights/index.html" class="inline-flex items-center justify-center gap-2 bg-[var(--card-accent)] text-bg font-semibold px-6 py-3.5 rounded-md transition hover:brightness-110 hover:-translate-y-px text-sm">Acessar Dashboard →</a>
             </article>
 
             <!-- Nexus Digital -->
-            <article class="project-card theme-nexus">
-                <div class="card-header">
-                    <div class="card-title-group">
-                        <div class="card-icon">🌐</div>
-                        <h3>Nexus Digital</h3>
+            <article class="theme-nexus bg-card border border-line rounded-[14px] p-8 transition duration-300 flex flex-col relative overflow-hidden min-h-[260px] animate-fade-in-up [animation-delay:0.3s] hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-10px_var(--card-glow)] hover:border-[var(--card-accent)] before:absolute before:top-0 before:left-0 before:w-full before:h-1 before:bg-[var(--card-accent)]">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-[var(--card-accent)] flex items-center justify-center text-2xl text-bg font-bold">🌐</div>
+                        <h3 class="text-2xl font-bold">Nexus Digital</h3>
                     </div>
                 </div>
-                <p>Aplicação web experimental explorando layouts dinâmicos e componentes gerados 
+                <p class="text-muted text-[0.95rem] mb-8 flex-1">Aplicação web experimental explorando layouts dinâmicos e componentes gerados 
                    com apoio de inteligência artificial generativa.</p>
-                <a href="./nexus-digital/index.html" class="btn-primary">Acessar Projeto →</a>
+                <a href="./nexus-digital/index.html" class="inline-flex items-center justify-center gap-2 bg-[var(--card-accent)] text-bg font-semibold px-6 py-3.5 rounded-md transition hover:brightness-110 hover:-translate-y-px text-sm">Acessar Projeto →</a>
+            </article>
+
+            <!-- Pixel Art Editor -->
+            <article class="theme-pixel bg-card border border-line rounded-[14px] p-8 transition duration-300 flex flex-col relative overflow-hidden min-h-[260px] animate-fade-in-up [animation-delay:0.4s] hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-10px_var(--card-glow)] hover:border-[var(--card-accent)] before:absolute before:top-0 before:left-0 before:w-full before:h-1 before:bg-[var(--card-accent)]">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-[var(--card-accent)] flex items-center justify-center text-2xl text-bg font-bold">🎨</div>
+                        <h3 class="text-2xl font-bold">Pixel Art Editor</h3>
+                    </div>
+                </div>
+                <p class="text-muted text-[0.95rem] mb-8 flex-1">Editor de pixel art interativo com exportação PNG</p>
+                <a href="./pixel-art-editor/index.html" class="inline-flex items-center justify-center gap-2 bg-[var(--card-accent)] text-bg font-semibold px-6 py-3.5 rounded-md transition hover:brightness-110 hover:-translate-y-px text-sm">Abrir Editor →</a>
+            </article>
+
+            <!-- Sorting Visualizer -->
+            <article class="theme-sorting bg-card border border-line rounded-[14px] p-8 transition duration-300 flex flex-col relative overflow-hidden min-h-[260px] animate-fade-in-up [animation-delay:0.5s] hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-10px_var(--card-glow)] hover:border-[var(--card-accent)] before:absolute before:top-0 before:left-0 before:w-full before:h-1 before:bg-[var(--card-accent)]">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-[var(--card-accent)] flex items-center justify-center text-2xl text-bg font-bold">📊</div>
+                        <h3 class="text-2xl font-bold">Sorting Visualizer</h3>
+                    </div>
+                </div>
+                <p class="text-muted text-[0.95rem] mb-8 flex-1">Visualização animada de algoritmos de ordenação</p>
+                <a href="./sorting-visualizer/index.html" class="inline-flex items-center justify-center gap-2 bg-[var(--card-accent)] text-bg font-semibold px-6 py-3.5 rounded-md transition hover:brightness-110 hover:-translate-y-px text-sm">Visualizar →</a>
             </article>
         </div>
     </main>
 
-    <footer class="footer">
-        <div class="container">
+    <footer class="text-center py-10 border-t border-line text-muted text-sm">
+        <div class="w-full max-w-[1200px] mx-auto px-6">
             <p>Desenvolvido por <strong>Davi Ferreira</strong></p>
-            <a href="https://github.com/Dferreiraz" target="_blank" class="github-link">
+            <a href="https://github.com/Dferreiraz" target="_blank" class="inline-flex items-center gap-2 text-ink mt-2 font-semibold transition-colors hover:text-accent">
                 Ver perfil no GitHub →
             </a>
         </div>
